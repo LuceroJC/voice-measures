@@ -2,70 +2,74 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://voicemeasures.org/index.html</loc>
-    <lastmod>2026-12-03T21:56:07.150Z</lastmod>
+    <lastmod>2026-12-03T23:20:08.321Z</lastmod>
+  </url>
+  <url>
+    <loc>https://voicemeasures.org/pt.html</loc>
+    <lastmod>2026-12-03T23:20:08.322Z</lastmod>
   </url>
   <url>
     <loc>https://voicemeasures.org/intro.html</loc>
-    <lastmod>2026-12-03T21:56:07.150Z</lastmod>
+    <lastmod>2026-12-03T23:20:08.321Z</lastmod>
   </url>
   <url>
     <loc>https://voicemeasures.org/foundations-signal.html</loc>
-    <lastmod>2026-12-03T21:56:07.149Z</lastmod>
+    <lastmod>2026-12-03T23:20:08.321Z</lastmod>
   </url>
   <url>
     <loc>https://voicemeasures.org/foundations-signal-typing.html</loc>
-    <lastmod>2026-12-03T21:56:07.149Z</lastmod>
+    <lastmod>2026-12-03T23:20:08.321Z</lastmod>
   </url>
   <url>
     <loc>https://voicemeasures.org/foundations-pipeline.html</loc>
-    <lastmod>2026-12-03T21:56:07.149Z</lastmod>
+    <lastmod>2026-12-03T23:20:08.321Z</lastmod>
   </url>
   <url>
     <loc>https://voicemeasures.org/foundations-perceptual-anchors.html</loc>
-    <lastmod>2026-12-03T21:56:07.149Z</lastmod>
+    <lastmod>2026-12-03T23:20:08.321Z</lastmod>
   </url>
   <url>
     <loc>https://voicemeasures.org/f0-measures.html</loc>
-    <lastmod>2026-12-03T21:56:07.149Z</lastmod>
+    <lastmod>2026-12-03T23:20:08.321Z</lastmod>
   </url>
   <url>
     <loc>https://voicemeasures.org/jitter.html</loc>
-    <lastmod>2026-12-03T21:56:07.150Z</lastmod>
+    <lastmod>2026-12-03T23:20:08.321Z</lastmod>
   </url>
   <url>
     <loc>https://voicemeasures.org/shimmer.html</loc>
-    <lastmod>2026-12-03T21:56:07.150Z</lastmod>
+    <lastmod>2026-12-03T23:20:08.322Z</lastmod>
   </url>
   <url>
     <loc>https://voicemeasures.org/hnr.html</loc>
-    <lastmod>2026-12-03T21:56:07.150Z</lastmod>
+    <lastmod>2026-12-03T23:20:08.321Z</lastmod>
   </url>
   <url>
     <loc>https://voicemeasures.org/gne.html</loc>
-    <lastmod>2026-12-03T21:56:07.149Z</lastmod>
+    <lastmod>2026-12-03T23:20:08.321Z</lastmod>
   </url>
   <url>
     <loc>https://voicemeasures.org/cpps.html</loc>
-    <lastmod>2026-12-03T21:56:07.149Z</lastmod>
+    <lastmod>2026-12-03T23:20:08.321Z</lastmod>
   </url>
   <url>
     <loc>https://voicemeasures.org/spectral-tilt.html</loc>
-    <lastmod>2026-12-03T21:56:07.151Z</lastmod>
+    <lastmod>2026-12-03T23:20:08.322Z</lastmod>
   </url>
   <url>
     <loc>https://voicemeasures.org/avqi.html</loc>
-    <lastmod>2026-12-03T21:56:07.148Z</lastmod>
+    <lastmod>2026-12-03T23:20:08.321Z</lastmod>
   </url>
   <url>
     <loc>https://voicemeasures.org/abi.html</loc>
-    <lastmod>2026-12-03T21:56:07.148Z</lastmod>
+    <lastmod>2026-12-03T23:20:08.321Z</lastmod>
   </url>
   <url>
     <loc>https://voicemeasures.org/composite-caveats.html</loc>
-    <lastmod>2026-12-03T21:56:07.149Z</lastmod>
+    <lastmod>2026-12-03T23:20:08.321Z</lastmod>
   </url>
   <url>
     <loc>https://voicemeasures.org/release-notes.html</loc>
-    <lastmod>2026-12-03T21:56:07.150Z</lastmod>
+    <lastmod>2026-12-03T23:20:08.322Z</lastmod>
   </url>
 </urlset>

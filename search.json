@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Acoustic Measures of Voice Quality",
     "section": "",
-    "text": "Welcome\nAcoustic Measures of Voice Quality is an open reference on the acoustic measures used to assess the human voice. It is written for speech-language pathologists and voice scientists. For each measure, it covers what the measure means, how it is computed, which reference values exist, and where the measure fails.",
+    "text": "Welcome\nResumo em português, com os valores publicados para o português brasileiro: Em português.\nAcoustic Measures of Voice Quality is an open reference on the acoustic measures used to assess the human voice. It is written for speech-language pathologists and voice scientists. For each measure, it covers what the measure means, how it is computed, which reference values exist, and where the measure fails.",
     "crumbs": [
       "Welcome"
     ]
@@ -57,6 +57,76 @@
     "text": "Author and competing interests\nWritten by Jorge C. Lucero, University of Brasília (ORCID 0000-0003-0597-3808). The author also develops PhonaLab, a commercial voice-analysis application; see Competing interests.\nThe text is licensed under CC BY 4.0 and the code under the MIT License. Corrections are welcome through the Report an issue link in the sidebar.",
     "crumbs": [
       "Welcome"
+    ]
+  },
+  {
+    "objectID": "pt.html",
+    "href": "pt.html",
+    "title": "Em português",
+    "section": "",
+    "text": "O que a diferencia\nAcoustic Measures of Voice Quality é uma referência aberta sobre as medidas acústicas usadas na avaliação da voz. É escrita para fonoaudiólogos e pesquisadores da voz. Para cada medida, explica o que ela significa, como é calculada, quais valores de referência existem e onde a medida falha.",
+    "crumbs": [
+      "Em português"
+    ]
+  },
+  {
+    "objectID": "pt.html#o-que-a-diferencia",
+    "href": "pt.html#o-que-a-diferencia",
+    "title": "Em português",
+    "section": "",
+    "text": "Todo valor de referência vem com o seu pipeline. Um valor de corte de CPPS obtido em um programa não se aplica a um valor medido em outro, e um limiar de AVQI validado em uma língua não se aplica a outra. Cada tabela informa o programa, a versão, as configurações, a tarefa de fala e a língua de cada valor.\nA ausência é declarada, não preenchida. Quando nenhum valor publicado corresponde a um pipeline, uma tarefa ou uma língua, a tabela diz isso, em vez de tomar emprestado um número.\nAs divergências são mostradas, não diluídas em uma média. Quando as fontes discordam, a discordância é apresentada com as duas fontes.\nFontes primárias. As afirmações remetem aos estudos originais.",
+    "crumbs": [
+      "Em português"
+    ]
+  },
+  {
+    "objectID": "pt.html#valores-publicados-para-o-português-brasileiro",
+    "href": "pt.html#valores-publicados-para-o-português-brasileiro",
+    "title": "Em português",
+    "section": "Valores publicados para o português brasileiro",
+    "text": "Valores publicados para o português brasileiro\nOs valores abaixo são os que os capítulos trazem para falantes do português brasileiro. Cada um pertence ao pipeline indicado na linha. Use a linha que corresponde à tarefa de fala e ao programa em uso. Os detalhes e as ressalvas estão nos capítulos.\n\nAVQI\nTodos os valores são da versão 03.01 do índice e têm a classe language-conditional: o limiar vale para a língua em que foi validado.\n\nLimiares de AVQI 03.01 para o português brasileiro. Tabela completa, com as demais línguas: capítulo AVQI.\n\n\nTarefa de fala\nAmostra\nPipeline\nLimiar\nSensibilidade\nEspecificidade\nAUC\nFonte\n\n\n\n\nContagem de 1 a 11 (17 sílabas) e vogal sustentada\n113 disfônicos, 37 não disfônicos\nScript AVQI 03.01; Praat 6.0.40\n1,33\n0,788\n0,906\n0,904\nEnglert et al. (2021)\n\n\nContagem de 1 a 11 (17 sílabas) e vogal sustentada\n40 disfônicos, 13 saudáveis\nAVQI 03.01; Praat 6.0.06\n1,16\n0,86\n0,80\n0,87\nEnglert et al. (2020)\n\n\nLeitura de texto (32 sílabas) e vogal sustentada\nos mesmos 53 falantes\nAVQI 03.01; Praat 6.0.06\n1,56\n0,886\n1,00\n0,963\nEnglert et al. (2020)\n\n\n\n\n\nABI\nTodos os valores têm a classe language-conditional.\n\nLimiares de ABI para o português brasileiro. Tabela completa: capítulo ABI.\n\n\nTarefa de fala\nAmostra\nPipeline\nLimiar\nSensibilidade\nEspecificidade\nAUC\nFonte\n\n\n\n\nContagem de 1 a 11 (17 sílabas) e vogal sustentada\n40 disfônicos, 13 saudáveis\nPraat 6.0.06, script ABI\n2,38\n95,2%\n81,8%\n0,924\nEnglert et al. (2020)\n\n\nLeitura de texto (32 sílabas) e vogal sustentada\nos mesmos 53 falantes\nPraat 6.0.06, script ABI\n3,13\n88,1%\n90,9%\n0,929\nEnglert et al. (2020)\n\n\nContagem de 1 a 20 (37 sílabas) e vogal sustentada\n113 disfônicos, 37 não disfônicos\nVersão do Praat não informada\n2,94\n75,3%\n93,4%\n0,852\nEnglert et al. (2019)\n\n\n\nTrês observações, detalhadas no capítulo. Nos mesmos 53 falantes, a tarefa de fala sozinha desloca o limiar de 2,38 para 3,13 (Englert et al. 2020). O valor 2,94 vem de um resumo de congresso, que informa uma acurácia diagnóstica de 85,2%, mostrada aqui na coluna AUC (Englert et al. 2019). O estudo com 53 falantes tinha apenas 13 falantes vocalmente saudáveis, e os autores descrevem a validação completa como ainda em andamento (Englert et al. 2020).\n\n\nGNE\n\nValores de corte de GNE em 376 falantes do português brasileiro, 277 com e 99 sem distúrbio de voz (Feliciano et al. 2026). Tabela completa e ressalvas: capítulo GNE.\n\n\nMedida\nDiscrimina\nValor de corte\nAUC\nSensibilidade\nEspecificidade\nPipeline\nClasse\n\n\n\n\nGNE 2000 Hz\ndistúrbio de voz\n&gt; 0,92\n0,785\n70,97%\n73,61%\nPraat 6.2.10 com VoxMore v1.0.0; vogal sustentada\npipeline-compatible\n\n\nGNE 1000 Hz\ndistúrbio de voz\n&gt; 0,92\n0,76\n83,87%\n54,65%\no mesmo\npipeline-compatible\n\n\nGNE 3000 Hz\ndistúrbio de voz\n&gt; 0,9\n0,76\n64,52%\n82,16%\no mesmo\npipeline-compatible\n\n\n\nOs valores estão na escala GNE, e a largura de banda faz parte da medida. O capítulo explica as duas escalas em uso (GNE e GNEl) e as ressalvas sobre o pipeline desse estudo.",
+    "crumbs": [
+      "Em português"
+    ]
+  },
+  {
+    "objectID": "pt.html#medidas-sem-valor-de-corte",
+    "href": "pt.html#medidas-sem-valor-de-corte",
+    "title": "Em português",
+    "section": "Medidas sem valor de corte",
+    "text": "Medidas sem valor de corte\nPara algumas medidas, a referência declara a ausência em vez de publicar um número.\n\nJitter, shimmer e HNR. A referência não publica valor de corte. Nenhuma fonte revisada informa a versão e as configurações do Praat para um valor de referência dessas medidas. Os capítulos mostram valores de outros sistemas apenas como contexto: Jitter, Shimmer, HNR.\nH1–H2. As fontes revisadas não trazem faixa de normalidade nem valor de corte: Spectral Tilt.\nF0. O capítulo publica valores de referência para adultos e nenhum valor de corte diagnóstico: F0 Measures.\nCPPS. Existem valores de corte, cada um ligado a um programa e a uma tarefa. Os que têm o pipeline completo vêm de amostras de falantes do inglês: CPPS.",
+    "crumbs": [
+      "Em português"
+    ]
+  },
+  {
+    "objectID": "pt.html#onde-encontrar-cada-assunto",
+    "href": "pt.html#onde-encontrar-cada-assunto",
+    "title": "Em português",
+    "section": "Onde encontrar cada assunto",
+    "text": "Onde encontrar cada assunto\nFundamentos\n\nSignal Fundamentals: amostragem, quantização, janelas e os domínios do tempo, da frequência e do cepstro.\nSignal Typing: a classificação dos sinais em tipos 1 a 4 e quais medidas valem para cada tipo.\nPipeline Dependence and Reference Values: por que um valor pertence ao programa, às configurações, à tarefa e à língua que o produziram.\nPerceptual Anchors (GRBAS, CAPE-V): as escalas perceptivo-auditivas contra as quais os valores de corte foram obtidos.\n\nPeriodicidade e estabilidade\n\nF0 Measures: frequência fundamental e sua variabilidade em adultos.\nJitter: cada ciclo dura o mesmo que o anterior?\nShimmer: cada ciclo tem a mesma amplitude que o anterior?\n\nRuído e estrutura harmônica\n\nHarmonic-to-Noise Ratio (HNR): quanto do som é periódico?\nGlottal-to-Noise Excitation Ratio (GNE): o som é excitado por pulsos glóticos ou por ruído turbulento?\nCepstral Peak Prominence (CPP and CPPS): com que força o padrão harmônico se destaca do fundo?\nSpectral Tilt: H1–H2, a diferença de amplitude entre os dois primeiros harmônicos.\n\nÍndices compostos\n\nAcoustic Voice Quality Index (AVQI): a qualidade vocal geral em uma única pontuação.\nAcoustic Breathiness Index (ABI): o grau de soprosidade em uma única pontuação.\nComposite-Index Caveats: o que vale para os dois índices e o que um laudo deve informar.\n\nAs correções feitas a cada versão estão em Release notes and errata.",
+    "crumbs": [
+      "Em português"
+    ]
+  },
+  {
+    "objectID": "pt.html#como-citar",
+    "href": "pt.html#como-citar",
+    "title": "Em português",
+    "section": "Como citar",
+    "text": "Como citar\nCite o DOI de conceito, que sempre aponta para a versão mais recente:\n\nLucero, J. C. (2026). Acoustic Measures of Voice Quality: A Living Reference. Zenodo. https://doi.org/10.5281/zenodo.22739049",
+    "crumbs": [
+      "Em português"
+    ]
+  },
+  {
+    "objectID": "pt.html#autor-e-conflito-de-interesses",
+    "href": "pt.html#autor-e-conflito-de-interesses",
+    "title": "Em português",
+    "section": "Autor e conflito de interesses",
+    "text": "Autor e conflito de interesses\nEscrito por Jorge C. Lucero, Universidade de Brasília (ORCID 0000-0003-0597-3808). O autor também desenvolve o PhonaLab, um aplicativo comercial de análise acústica da voz; veja Competing interests.\nO texto está sob a licença CC BY 4.0 e o código sob a licença MIT.\n\n\n\n\nEnglert, Marina Taborda, Youri Maryn, Mara Behlau, e Ben Barsties v. Latoszek. 2019. “Validation of the AVQI 03.01 and the ABI to the Brazilian Portuguese Language”. Annals of the 18th Congress of the Otorhinolaryngology Foundation (São Paulo, Brazil), agosto, S106.\n\n\nEnglert, Marina, Ben Barsties v. Latoszek, Youri Maryn, e Mara Behlau. 2021. “Validation of the Acoustic Voice Quality Index, Version 03.01, to the Brazilian Portuguese Language”. Journal of Voice 35 (1): 160.e15–21. https://doi.org/10.1016/j.jvoice.2019.07.024.\n\n\nEnglert, Marina, Livia Lima, e Mara Behlau. 2020. “Acoustic Voice Quality Index and Acoustic Breathiness Index: Analysis With Different Speech Material in the Brazilian Portuguese”. Journal of Voice 34 (5): 810.e11–17. https://doi.org/10.1016/j.jvoice.2019.03.015.\n\n\nFeliciano, Amanda, Mara Behlau, Jordana Balbinot, Samuel Ribeiro de Abreu, Vanessa Veis Ribeiro, e Leonardo Wanderley Lopes. 2026. “Accuracy and cut-off values of different acoustic measures in the sustained vowel task of Brazilian Portuguese speakers”. CoDAS 38 (4): e20250288. https://doi.org/10.1590/2317-1782/e20250288en.",
+    "crumbs": [
+      "Em português"
     ]
   },
   {
