@@ -1,0 +1,163 @@
+---
+description: "Referência aberta sobre medidas acústicas da qualidade vocal: valores de corte de AVQI, ABI e GNE para o português brasileiro, com o software, a tarefa e a amostra de cada valor."
+lang: pt-BR
+number-sections: false
+---
+
+# Em português {.unnumbered}
+
+::: {.callout-note}
+**Esta página é um resumo.** Os capítulos da referência estão em inglês. Esta
+página apresenta a obra, reúne os valores publicados para o português
+brasileiro que os capítulos já contêm e indica onde encontrar cada assunto.
+:::
+
+*Acoustic Measures of Voice Quality* é uma referência aberta sobre as medidas
+acústicas usadas na avaliação da voz. É escrita para fonoaudiólogos e
+pesquisadores da voz. Para cada medida, explica o que ela significa, como é
+calculada, quais valores de referência existem e onde a medida falha.
+
+## O que a diferencia
+
+- **Todo valor de referência vem com o seu *pipeline*.** Um valor de corte de
+  CPPS obtido em um programa não se aplica a um valor medido em outro, e um
+  limiar de AVQI validado em uma língua não se aplica a outra. Cada tabela
+  informa o programa, a versão, as configurações, a tarefa de fala e a língua
+  de cada valor.
+- **A ausência é declarada, não preenchida.** Quando nenhum valor publicado
+  corresponde a um *pipeline*, uma tarefa ou uma língua, a tabela diz isso, em
+  vez de tomar emprestado um número.
+- **As divergências são mostradas, não diluídas em uma média.** Quando as
+  fontes discordam, a discordância é apresentada com as duas fontes.
+- **Fontes primárias.** As afirmações remetem aos estudos originais.
+
+## Valores publicados para o português brasileiro
+
+Os valores abaixo são os que os capítulos trazem para falantes do português
+brasileiro. Cada um pertence ao *pipeline* indicado na linha. Use a linha que
+corresponde à tarefa de fala e ao programa em uso. Os detalhes e as ressalvas
+estão nos capítulos.
+
+### AVQI
+
+Todos os valores são da versão 03.01 do índice e têm a classe
+`language-conditional`: o limiar vale para a língua em que foi validado.
+
+| Tarefa de fala | Amostra | *Pipeline* | Limiar | Sensibilidade | Especificidade | AUC | Fonte |
+|---|---|---|---|---|---|---|---|
+| Contagem de 1 a 11 (17 sílabas) e vogal sustentada | 113 disfônicos, 37 não disfônicos | Script AVQI 03.01; Praat 6.0.40 | 1,33 | 0,788 | 0,906 | 0,904 | @englert2021avqi |
+| Contagem de 1 a 11 (17 sílabas) e vogal sustentada | 40 disfônicos, 13 saudáveis | AVQI 03.01; Praat 6.0.06 | 1,16 | 0,86 | 0,80 | 0,87 | @englert2020material |
+| Leitura de texto (32 sílabas) e vogal sustentada | os mesmos 53 falantes | AVQI 03.01; Praat 6.0.06 | 1,56 | 0,886 | 1,00 | 0,963 | @englert2020material |
+
+: Limiares de AVQI 03.01 para o português brasileiro. Tabela completa, com as demais línguas: [capítulo AVQI](avqi.qmd#tbl-avqi-thresholds).
+
+### ABI
+
+Todos os valores têm a classe `language-conditional`.
+
+| Tarefa de fala | Amostra | *Pipeline* | Limiar | Sensibilidade | Especificidade | AUC | Fonte |
+|---|---|---|---|---|---|---|---|
+| Contagem de 1 a 11 (17 sílabas) e vogal sustentada | 40 disfônicos, 13 saudáveis | Praat 6.0.06, script ABI | 2,38 | 95,2% | 81,8% | 0,924 | @englert2020material |
+| Leitura de texto (32 sílabas) e vogal sustentada | os mesmos 53 falantes | Praat 6.0.06, script ABI | 3,13 | 88,1% | 90,9% | 0,929 | @englert2020material |
+| Contagem de 1 a 20 (37 sílabas) e vogal sustentada | 113 disfônicos, 37 não disfônicos | Versão do Praat não informada | 2,94 | 75,3% | 93,4% | 0,852 | @englert2019abstract |
+
+: Limiares de ABI para o português brasileiro. Tabela completa: [capítulo ABI](abi.qmd#tbl-abi-thresholds).
+
+Três observações, detalhadas no capítulo. Nos mesmos 53 falantes, a tarefa de
+fala sozinha desloca o limiar de 2,38 para 3,13 [@englert2020material]. O valor
+2,94 vem de um resumo de congresso, que informa uma acurácia diagnóstica de
+85,2%, mostrada aqui na coluna AUC [@englert2019abstract]. O estudo com 53
+falantes tinha apenas 13 falantes vocalmente saudáveis, e os autores descrevem
+a validação completa como ainda em andamento [@englert2020material].
+
+### GNE
+
+| Medida | Discrimina | Valor de corte | AUC | Sensibilidade | Especificidade | *Pipeline* | Classe |
+|---|---|---|---|---|---|---|---|
+| GNE 2000 Hz | distúrbio de voz | > 0,92 | 0,785 | 70,97% | 73,61% | Praat 6.2.10 com VoxMore v1.0.0; vogal sustentada | `pipeline-compatible` |
+| GNE 1000 Hz | distúrbio de voz | > 0,92 | 0,76 | 83,87% | 54,65% | o mesmo | `pipeline-compatible` |
+| GNE 3000 Hz | distúrbio de voz | > 0,9 | 0,76 | 64,52% | 82,16% | o mesmo | `pipeline-compatible` |
+
+: Valores de corte de GNE em 376 falantes do português brasileiro, 277 com e 99 sem distúrbio de voz [@feliciano2026cutoffs]. Tabela completa e ressalvas: [capítulo GNE](gne.qmd#tbl-gne-cutoffs).
+
+Os valores estão na escala GNE, e a largura de banda faz parte da medida. O
+capítulo explica as duas escalas em uso (GNE e GNEl) e as ressalvas sobre o
+*pipeline* desse estudo.
+
+## Medidas sem valor de corte
+
+Para algumas medidas, a referência declara a ausência em vez de publicar um
+número.
+
+- **Jitter, shimmer e HNR.** A referência não publica valor de corte. Nenhuma
+  fonte revisada informa a versão e as configurações do Praat para um valor de
+  referência dessas medidas. Os capítulos mostram valores de outros sistemas
+  apenas como contexto: [Jitter](jitter.qmd), [Shimmer](shimmer.qmd),
+  [HNR](hnr.qmd).
+- **H1–H2.** As fontes revisadas não trazem faixa de normalidade nem valor de
+  corte: [Spectral Tilt](spectral-tilt.qmd).
+- **F0.** O capítulo publica valores de referência para adultos e nenhum valor
+  de corte diagnóstico: [F0 Measures](f0-measures.qmd).
+- **CPPS.** Existem valores de corte, cada um ligado a um programa e a uma
+  tarefa. Os que têm o *pipeline* completo vêm de amostras de falantes do
+  inglês: [CPPS](cpps.qmd).
+
+## Onde encontrar cada assunto
+
+**Fundamentos**
+
+- [Signal Fundamentals](foundations-signal.qmd): amostragem, quantização,
+  janelas e os domínios do tempo, da frequência e do cepstro.
+- [Signal Typing](foundations-signal-typing.qmd): a classificação dos sinais
+  em tipos 1 a 4 e quais medidas valem para cada tipo.
+- [Pipeline Dependence and Reference Values](foundations-pipeline.qmd): por
+  que um valor pertence ao programa, às configurações, à tarefa e à língua que
+  o produziram.
+- [Perceptual Anchors (GRBAS, CAPE-V)](foundations-perceptual-anchors.qmd): as
+  escalas perceptivo-auditivas contra as quais os valores de corte foram
+  obtidos.
+
+**Periodicidade e estabilidade**
+
+- [F0 Measures](f0-measures.qmd): frequência fundamental e sua variabilidade
+  em adultos.
+- [Jitter](jitter.qmd): cada ciclo dura o mesmo que o anterior?
+- [Shimmer](shimmer.qmd): cada ciclo tem a mesma amplitude que o anterior?
+
+**Ruído e estrutura harmônica**
+
+- [Harmonic-to-Noise Ratio (HNR)](hnr.qmd): quanto do som é periódico?
+- [Glottal-to-Noise Excitation Ratio (GNE)](gne.qmd): o som é excitado por
+  pulsos glóticos ou por ruído turbulento?
+- [Cepstral Peak Prominence (CPP and CPPS)](cpps.qmd): com que força o padrão
+  harmônico se destaca do fundo?
+- [Spectral Tilt](spectral-tilt.qmd): H1–H2, a diferença de amplitude entre
+  os dois primeiros harmônicos.
+
+**Índices compostos**
+
+- [Acoustic Voice Quality Index (AVQI)](avqi.qmd): a qualidade vocal geral em
+  uma única pontuação.
+- [Acoustic Breathiness Index (ABI)](abi.qmd): o grau de soprosidade em uma
+  única pontuação.
+- [Composite-Index Caveats](composite-caveats.qmd): o que vale para os dois
+  índices e o que um laudo deve informar.
+
+As correções feitas a cada versão estão em
+[Release notes and errata](release-notes.qmd).
+
+## Como citar
+
+Cite o DOI de conceito, que sempre aponta para a versão mais recente:
+
+> Lucero, J. C. (2026). *Acoustic Measures of Voice Quality: A Living
+> Reference*. Zenodo. https://doi.org/10.5281/zenodo.22739049
+
+## Autor e conflito de interesses
+
+Escrito por Jorge C. Lucero, Universidade de Brasília
+([ORCID 0000-0003-0597-3808](https://orcid.org/0000-0003-0597-3808)). O autor
+também desenvolve o PhonaLab, um aplicativo comercial de análise acústica da
+voz; veja [Competing interests](intro.qmd#competing-interests).
+
+O texto está sob a licença CC BY 4.0 e o código sob a licença MIT.

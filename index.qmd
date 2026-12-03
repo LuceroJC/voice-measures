@@ -13,6 +13,9 @@ each release — including corrections to values published earlier — is record
 on the [Release notes and errata](release-notes.qmd) page.
 :::
 
+*Resumo em português, com os valores publicados para o português brasileiro:
+[Em português](pt.qmd).*
+
 *Acoustic Measures of Voice Quality* is an open reference on the acoustic
 measures used to assess the human voice. It is written for speech-language
 pathologists and voice scientists. For each measure, it covers what the
