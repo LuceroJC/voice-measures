@@ -7,6 +7,7 @@ project:
   # Only written chapters are rendered; placeholders stay out of the site.
   render:
     - index.qmd
+    - pt.qmd
     - intro.qmd
     - foundations-signal.qmd
     - foundations-signal-typing.qmd
@@ -56,6 +57,7 @@ book:
     right: "Built with [Quarto](https://quarto.org)"
   chapters:
     - index.qmd
+    - pt.qmd
     - intro.qmd
     - part: "Part I — Foundations"
       chapters:
