@@ -34,9 +34,9 @@ book:
   date: today
   doi: "10.5281/zenodo.22739049"
   site-url: "https://voicemeasures.org"
-  description: "Open reference on acoustic measures of voice quality: how each is computed, which reference values exist, and the software, task and language behind each value."
-  # Social metadata. Each chapter sets its own `description:` in its front
-  # matter; the line above is the fallback and the home page text.
+  # Social metadata. No book-level `description:` here on purpose: it would
+  # override each chapter's own description in og:/twitter: tags. Every page,
+  # the home page included, sets `description:` in its own front matter.
   open-graph:
     site-name: "Acoustic Measures of Voice Quality"
     image: social-card.png
