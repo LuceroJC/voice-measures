@@ -1,5 +1,6 @@
 ---
 title: "Signal Typing"
+description: "The Type 1 to 4 classification of voice signals, and which acoustic measures can be trusted for which type of signal."
 execute:
   echo: true
 jupyter: python3

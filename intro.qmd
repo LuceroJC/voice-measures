@@ -1,5 +1,6 @@
 ---
 title: "Introduction"
+description: "Scope and organisation of the reference, reading paths for clinicians and researchers, versioning and citation, licence, and the author's competing interests."
 ---
 
 ::: {.callout-note}

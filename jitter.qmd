@@ -1,5 +1,6 @@
 ---
 title: "Jitter (Frequency Perturbation)"
+description: "Jitter (frequency perturbation): what it measures, how its indices are computed, and why this reference publishes no jitter cutoff for Praat-based measurements."
 execute:
   echo: true
 jupyter: python3
@@ -8,6 +9,20 @@ format:
     code-fold: true
     code-summary: "Show the code for this figure"
 ---
+
+::: {.callout-tip title="At a glance" icon=false}
+- **What it measures.** Whether each vocal cycle lasts as long as the one
+  before it.
+- **No cutoff is published here.** No source reviewed states a Praat version
+  and settings for a jitter reference value, so the absence is declared:
+  @tbl-jitter-cutoffs.
+- **Context only.** Values from other pipelines are in @tbl-jitter-context.
+  None can serve as a cutoff for a Praat measurement.
+- **Before reporting a value.** Numerical jitter is reliable only on Type 1
+  signals [@titze1995workshop; @behlauespecialista]. See
+  [Signal Typing](foundations-signal-typing.qmd) and
+  [Confounds and cautions](#confounds-and-cautions).
+:::
 
 ::: {.callout-note}
 **Living draft.** This chapter reflects the sources cited below and will be

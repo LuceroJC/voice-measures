@@ -1,3 +1,7 @@
+---
+description: "What changed in each release of the reference, including corrections to values published in earlier releases, with the versioned Zenodo DOI of each release."
+---
+
 # Release notes and errata {#sec-release-notes .unnumbered}
 
 This reference is written to be revised, and each release is deposited on

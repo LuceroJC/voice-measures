@@ -1,5 +1,6 @@
 ---
 title: "Perceptual Anchors (GRBAS, CAPE-V)"
+description: "GRBAS and CAPE-V, the perceptual rating scales that acoustic cutoffs are derived against, and why a cutoff set against one standard does not transfer to another."
 ---
 
 ::: {.callout-note}

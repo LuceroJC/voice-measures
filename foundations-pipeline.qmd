@@ -1,5 +1,6 @@
 ---
 title: "Pipeline Dependence and Reference Values"
+description: "Why a jitter, CPPS or AVQI value belongs to the software, version, settings, task and language that produced it, and when it may be compared with a reference value."
 execute:
   echo: true
 jupyter: python3

@@ -1,5 +1,6 @@
 ---
 title: "Harmonic-to-Noise Ratio (HNR)"
+description: "Harmonic-to-noise ratio (HNR): definition, computation, where the 7 dB bound comes from, and why this reference publishes no HNR cutoff for Praat-based measurements."
 execute:
   echo: true
 jupyter: python3
@@ -8,6 +9,22 @@ format:
     code-fold: true
     code-summary: "Show the code for this figure"
 ---
+
+::: {.callout-tip title="At a glance" icon=false}
+- **What it measures.** How much of the sound is periodic: harmonic energy
+  against noise energy, in decibels.
+- **No cutoff is published here.** No source reviewed states a Praat version
+  and settings for an HNR reference value, so the absence is declared:
+  @tbl-hnr-cutoffs.
+- **The 7 dB bound.** It traces to a 95 per cent confidence limit of 7.4 dB
+  for normal speakers in one series [@baken2000clinical]. It belongs to that
+  algorithm family and is not a cross-system constant. See
+  [Where the 7 dB bound comes from](#where-the-7-db-bound-comes-from).
+- **Context only.** Values from other pipelines are in @tbl-hnr-context.
+- **Before reporting a value.** HNR is reliably measurable only on Type 1
+  signals [@titze1995workshop]. See
+  [Signal Typing](foundations-signal-typing.qmd).
+:::
 
 ::: {.callout-note}
 **Living draft.** This chapter reflects the sources cited below and will be

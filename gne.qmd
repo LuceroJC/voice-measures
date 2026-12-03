@@ -1,5 +1,6 @@
 ---
 title: "Glottal-to-Noise Excitation Ratio (GNE)"
+description: "Glottal-to-noise excitation ratio (GNE): computation, the two incompatible scales (GNE and GNEl), and the published normative values and cutoffs with their pipelines."
 execute:
   echo: true
 jupyter: python3
@@ -8,6 +9,23 @@ format:
     code-fold: true
     code-summary: "Show the code for this figure"
 ---
+
+::: {.callout-tip title="At a glance" icon=false}
+- **What it measures.** Whether the signal is excited by glottal pulses or by
+  turbulent noise. A clear, non-breathy voice gives a high GNE
+  [@michaelis1997gne].
+- **Two scales are in use.** Raw GNE runs from 0 to just under 1, and higher
+  is cleaner. GNEl is negative, and more negative is cleaner. Convert before
+  comparing: @tbl-gne-scales.
+- **Normative values.** One study publishes them, on the GNEl scale, computed
+  with WPCVox, version not stated [@godino2010gne]: @tbl-gne-norms. They are
+  not a normal band for a Praat or PhonaLab measurement.
+- **Cutoffs.** Cutoffs classed `pipeline-compatible` exist for Praat 6.2.10
+  with VoxMore v1.0.0, in Brazilian Portuguese speakers sustaining a vowel
+  [@feliciano2026cutoffs]: @tbl-gne-cutoffs.
+- **The bandwidth is part of the measure.** The same voices give different
+  numbers at 1000 Hz and at 3000 Hz [@godino2010gne].
+:::
 
 ::: {.callout-note}
 **Living draft.** This chapter reflects the sources cited below and will be

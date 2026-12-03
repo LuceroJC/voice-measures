@@ -1,5 +1,6 @@
 ---
 title: "Composite-Index Caveats"
+description: "What applies to both AVQI and ABI: equation versions, what moves a threshold, what validation means, and what a report of a composite score should state."
 execute:
   echo: true
 jupyter: python3

@@ -1,4 +1,5 @@
 ---
+description: "Open reference on acoustic measures of voice quality: how each is computed, which reference values exist, and the software, task and language behind each value."
 number-sections: false
 ---
 

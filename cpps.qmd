@@ -1,5 +1,6 @@
 ---
 title: "Cepstral Peak Prominence (CPP and CPPS)"
+description: "Cepstral peak prominence (CPP, CPPS): definition, computation, and published cutoffs and normative limits for Praat and ADSV, by speech task, each with its settings."
 execute:
   echo: true
 jupyter: python3
@@ -8,6 +9,24 @@ format:
     code-fold: true
     code-summary: "Show the code for this figure"
 ---
+
+::: {.callout-tip title="At a glance" icon=false}
+- **What it measures.** How strongly the harmonic pattern of the voice stands
+  out from the background, in decibels. Lower values go with more severe
+  dysphonia [@murton2020cpp].
+- **Cutoffs exist, and each belongs to one pipeline.** Praat 6.0.40 CPPS with
+  the Watts et al. settings: 14.45 dB on sustained /a/ and 9.33 dB on the first
+  12 s of the Rainbow Passage. ADSV 3.4.2 CPP with default settings: 11.46 dB
+  and 6.11 dB on the same tasks. All four are `pipeline-compatible`, from
+  English speakers [@murton2020cpp].
+- **More rows.** Other tasks, a labelled candidate cutoff, and normative lower
+  limits by sex are in @tbl-cpp-cutoffs and @tbl-cpp-norms.
+- **Declared absence.** No published cutoff for sustained /i/ in the sources
+  reviewed.
+- **Do not compare across pipelines.** ADSV and Praat values correlate highly
+  on the same samples, but their absolute values cannot be compared directly
+  [@sauder2017cpps].
+:::
 
 ::: {.callout-note}
 **Living draft.** This chapter reflects the sources cited below and will be

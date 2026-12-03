@@ -1,5 +1,6 @@
 ---
 title: "Spectral Tilt"
+description: "H1–H2, the amplitude difference between the first two harmonics: computation, its relation to breathy and pressed phonation, and why no reference value is published."
 execute:
   echo: true
 jupyter: python3
@@ -8,6 +9,19 @@ format:
     code-fold: true
     code-summary: "Show the code for this figure"
 ---
+
+::: {.callout-tip title="At a glance" icon=false}
+- **What it measures.** This version covers H1–H2, the difference in
+  amplitude between the first and second harmonics, in decibels.
+- **No reference value is published here.** The sources reviewed give no
+  normative range and no diagnostic cutoff for H1–H2: @tbl-h1h2-reference.
+- **What it tracks.** In healthy speakers simulating phonation types on a
+  sentence, H1–H2 was higher in breathy and lower in pressed phonation
+  [@toles2025pressed].
+- **Before reading a value.** It depends on the implementation, the speech
+  task and the speaker's sex. See
+  [Confounds and cautions](#sec-h1h2-cautions).
+:::
 
 ::: {.callout-note}
 **Living draft.** This chapter reflects the sources cited below and will be

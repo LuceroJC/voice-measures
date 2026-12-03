@@ -1,6 +1,25 @@
 ---
 title: "Acoustic Breathiness Index (ABI)"
+description: "Acoustic Breathiness Index (ABI): its nine parameters, and diagnostic thresholds by language and speech task, each with its software version, sample and accuracy."
 ---
+
+::: {.callout-tip title="At a glance" icon=false}
+- **What it measures.** Perceived breathiness, as one score computed from nine
+  acoustic measures on a concatenated sample of continuous speech and sustained
+  /a/ [@barsties2021abi].
+- **Thresholds are specific to language and task.** Published thresholds run
+  from 2.35 in US English [@castillo2023avqi] to 3.69 in Korean, the latter as
+  tabulated by the meta-analysis [@barsties2021abi]. @tbl-abi-thresholds gives
+  each one with its language, task, software and accuracy. All are
+  `language-conditional`.
+- **The task alone moves the threshold.** In the same 53 Brazilian Portuguese
+  speakers it is 2.38 for counting 1–11 and 3.13 for a read sentence
+  [@englert2020material].
+- **No pooled cutoff.** The meta-analysis's weighted threshold of 3.40 is not
+  used as a cutoff here.
+- **Candidates are labelled.** The two American English PVQD rows are
+  exploratory and require external validation [@lucero2026phonalab].
+:::
 
 ::: {.callout-note}
 **Living draft.** This chapter reflects the sources cited below and will be

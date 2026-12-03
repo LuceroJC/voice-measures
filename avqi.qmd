@@ -1,6 +1,23 @@
 ---
 title: "Acoustic Voice Quality Index (AVQI)"
+description: "Acoustic Voice Quality Index (AVQI 03.01): equation, speech material, and diagnostic thresholds by language, each with its Praat version, sample and accuracy."
 ---
+
+::: {.callout-tip title="At a glance" icon=false}
+- **What it measures.** Overall voice quality, as one score computed from a
+  concatenated sample of continuous speech and sustained vowel
+  [@barsties2016avqi].
+- **Thresholds are specific to language, version and speech material.** For
+  AVQI 03.01 the published thresholds run from 1.16 (Brazilian Portuguese,
+  counting 1–11) to 2.43 (Dutch). @tbl-avqi-thresholds gives each one with its
+  language, sample, software version and accuracy. All are
+  `language-conditional`.
+- **Which row to use.** The row validated for the patient's language, with the
+  AVQI version and speech material in use.
+- **No pooled cutoff.** The meta-analytic row is descriptive context only.
+- **Candidates are labelled.** The two American English PVQD rows are
+  exploratory and require external validation [@lucero2026phonalab].
+:::
 
 ::: {.callout-note}
 **Living draft.** This chapter reflects the sources cited below and will be

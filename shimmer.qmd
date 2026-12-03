@@ -1,5 +1,6 @@
 ---
 title: "Shimmer (Amplitude Perturbation)"
+description: "Shimmer (amplitude perturbation): what it measures, how it is computed, and why this reference publishes no shimmer cutoff for Praat-based measurements."
 execute:
   echo: true
 jupyter: python3
@@ -8,6 +9,20 @@ format:
     code-fold: true
     code-summary: "Show the code for this figure"
 ---
+
+::: {.callout-tip title="At a glance" icon=false}
+- **What it measures.** Whether each vocal cycle is as large as the one before
+  it.
+- **No cutoff is published here.** No source reviewed states a Praat version
+  and settings for a shimmer reference value, so the absence is declared:
+  @tbl-shimmer-cutoffs.
+- **Context only.** Values from other pipelines are in @tbl-shimmer-context.
+  None can serve as a cutoff for a Praat measurement.
+- **Before reporting a value.** Reliable numerical shimmer requires a Type 1
+  signal [@titze1995workshop]. See
+  [Signal Typing](foundations-signal-typing.qmd) and
+  [Confounds and cautions](#confounds-and-cautions).
+:::
 
 ::: {.callout-note}
 **Living draft.** This chapter reflects the sources cited below and will be

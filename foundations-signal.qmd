@@ -1,5 +1,6 @@
 ---
 title: "Signal Fundamentals"
+description: "Sampling, quantization, framing, windowing, and the time, frequency and cepstral domains: the signal-processing vocabulary behind every acoustic voice measure."
 execute:
   echo: true
 jupyter: python3

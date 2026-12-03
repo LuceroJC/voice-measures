@@ -3,6 +3,7 @@ project:
   output-dir: _book
   resources:
     - CNAME
+    - social-card.png
   # Only written chapters are rendered; placeholders stay out of the site.
   render:
     - index.qmd
@@ -33,6 +34,18 @@ book:
   date: today
   doi: "10.5281/zenodo.22739049"
   site-url: "https://voicemeasures.org"
+  description: "Open reference on acoustic measures of voice quality: how each is computed, which reference values exist, and the software, task and language behind each value."
+  # Social metadata. Each chapter sets its own `description:` in its front
+  # matter; the line above is the fallback and the home page text.
+  open-graph:
+    site-name: "Acoustic Measures of Voice Quality"
+    image: social-card.png
+    image-width: 1200
+    image-height: 630
+    image-alt: "Acoustic Measures of Voice Quality: A Living Reference"
+  twitter-card:
+    card-style: summary_large_image
+    image: social-card.png
   favicon: favicon.svg
   repo-url: "https://github.com/LuceroJC/voice-measures"
   repo-actions: [edit, issue]
@@ -94,6 +107,10 @@ format:
       - cosmo
       - theme.scss
     toc: true
+    # <link rel="canonical"> on every page, built from book.site-url.
+    canonical-url: true
+    # citation_* meta tags for Google Scholar and Zotero.
+    google-scholar: true
     include-in-header: analytics.html
 
 # freeze: auto means a document is only re-executed when it changes.

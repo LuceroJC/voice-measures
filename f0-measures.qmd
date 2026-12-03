@@ -1,5 +1,6 @@
 ---
 title: "F0 Measures"
+description: "Fundamental frequency (F0) level and variability in adults: definitions, computation, and published reference values by sex, age and speech task. No diagnostic cutoff is published."
 execute:
   echo: true
 jupyter: python3
@@ -8,6 +9,23 @@ format:
     code-fold: true
     code-summary: "Show the code for this figure"
 ---
+
+::: {.callout-tip title="At a glance" icon=false}
+- **What it measures.** The rate at which the waveform repeats, in hertz
+  [@baken2000clinical].
+- **No diagnostic cutoff is published here.** The chapter publishes adult
+  reference values, each with its quantity, task and method:
+  @tbl-f0-reference.
+- **Examples.** Young adults reading the Rainbow Passage: modal speaking F0
+  averaged 116.65 Hz in men and 217.00 Hz in women. Adults aged 60–69
+  sustaining /a/: mean F0 118 Hz in men and 179 Hz in women. Both are
+  `pipeline-compatible`, as tabulated by @baken2000clinical.
+- **Quantity and task matter.** Mean, median and modal F0 are different
+  quantities. Speaking rows are not a reference for a sustained vowel, and
+  sustained-vowel rows are not a reference for speaking F0.
+- **Declared absence.** No published reference in the sources reviewed for a
+  sustained vowel in adults under 60. Children are not yet covered.
+:::
 
 ::: {.callout-note}
 **Living draft.** This chapter reflects the sources cited below and will be
