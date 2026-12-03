@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Sampling, quantization, framing, windowing, and the time, frequency and cepstral domains: the signal-processing vocabulary behind every acoustic voice measure.">
 
 <title>2&nbsp; Signal Fundamentals – Acoustic Measures of Voice Quality</title>
 <style>
@@ -103,7 +104,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-754549099a51d42a15145afb21a7626a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5a0a951148b865de1c69abed5a98c5a4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -163,6 +164,26 @@ window.Quarto = {
 };
 </script>
 
+<meta property="og:title" content="2&nbsp; Signal Fundamentals – Acoustic Measures of Voice Quality">
+<meta property="og:description" content="Open reference on acoustic measures of voice quality: how each is computed, which reference values exist, and the software, task and language behind each value.">
+<meta property="og:image" content="https://voicemeasures.org/social-card.png">
+<meta property="og:site_name" content="Acoustic Measures of Voice Quality">
+<meta property="og:image:alt" content="Acoustic Measures of Voice Quality: A Living Reference">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="2&nbsp; Signal Fundamentals – Acoustic Measures of Voice Quality">
+<meta name="twitter:description" content="Open reference on acoustic measures of voice quality: how each is computed, which reference values exist, and the software, task and language behind each value.">
+<meta name="twitter:image" content="https://voicemeasures.org/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://voicemeasures.org/foundations-signal.html">
+<meta name="citation_title" content="Signal Fundamentals">
+<meta name="citation_fulltext_html_url" content="https://voicemeasures.org/foundations-signal.html">
+<meta name="citation_language" content="en">
+<meta name="citation_reference" content="citation_title=Clinical measurement of speech and voice; citation_author=Ronald J. Baken; citation_author=Robert F. Orlikoff; citation_publication_date=2000; citation_cover_date=2000; citation_year=2000; citation_isbn=1-56593-869-0;">
+<meta name="citation_reference" content="citation_title=The acoustic analysis of speech; citation_author=Raymond D. Kent; citation_author=Charles Read; citation_publication_date=2002; citation_cover_date=2002; citation_year=2002; citation_isbn=0-7693-0112-6;">
+<meta name="citation_reference" content="citation_title=Theory and applications of digital speech processing; citation_author=Lawrence R. Rabiner; citation_author=Ronald W. Schafer; citation_publication_date=2011; citation_cover_date=2011; citation_year=2011; citation_isbn=978-0-13-603428-6;">
+<meta name="citation_reference" content="citation_title=Measuring voice, speech, and swallowing in the clinic and laboratory; citation_author=Christy L. Ludlow; citation_author=Raymond D. Kent; citation_author=Lincoln C. Gray; citation_publication_date=2018; citation_cover_date=2018; citation_year=2018; citation_isbn=978-1-59756-464-9;">
+<meta name="citation_reference" content="citation_title=Principles of voice production; citation_author=Ingo R. Titze; citation_publication_date=2000; citation_cover_date=2000; citation_year=2000;">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -468,7 +489,7 @@ Note
 <div id="fig-aliasing" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Five stacked panels over 100 ms. The top panel shows a continuous 100-Hz sine. The next four show samples taken at 1000, 500, 250 and 160 samples per second. The first three still alternate ten times; the last traces a slower 60-Hz wave.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-aliasing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="foundations-signal_files/figure-html/fig-aliasing-output-1.png" alt="Five stacked panels over 100 ms. The top panel shows a continuous 100-Hz sine. The next four show samples taken at 1000, 500, 250 and 160 samples per second. The first three still alternate ten times; the last traces a slower 60-Hz wave." width="760" height="605" class="figure-img">
+<img src="foundations-signal_files/figure-html/fig-aliasing-output-1.png" alt="Five stacked panels over 100 ms. The top panel shows a continuous 100-Hz sine. The next four show samples taken at 1000, 500, 250 and 160 samples per second. The first three still alternate ten times; the last traces a slower 60-Hz wave." width="761" height="606" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aliasing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2.1: Sampling a 100-Hz sine at four rates (after the demonstration in Baken and Orlikoff, 2000, p.&nbsp;80). Dots are samples. At 160 samples/s the samples fall on a 60-Hz wave (dashed): 100 Hz has been aliased to 160 − 100 = 60 Hz.
@@ -599,7 +620,7 @@ Figure&nbsp;2.1: Sampling a 100-Hz sine at four rates (after the demonstration i
 <div id="fig-quantization" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two columns of plots. On the left, a waveform filling the converter range is closely followed by its quantized version, with a small error trace below. On the right, the same waveform at one quarter of the range is coarsely stepped, and the error trace below is as large in absolute terms.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-quantization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="foundations-signal_files/figure-html/fig-quantization-output-1.png" alt="Two columns of plots. On the left, a waveform filling the converter range is closely followed by its quantized version, with a small error trace below. On the right, the same waveform at one quarter of the range is coarsely stepped, and the error trace below is as large in absolute terms." width="768" height="451" class="figure-img">
+<img src="foundations-signal_files/figure-html/fig-quantization-output-1.png" alt="Two columns of plots. On the left, a waveform filling the converter range is closely followed by its quantized version, with a small error trace below. On the right, the same waveform at one quarter of the range is coarsely stepped, and the error trace below is as large in absolute terms." width="769" height="452" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-quantization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2.2: A 4-bit (16-level) converter applied to the same vowel-like waveform at full scale (left) and at one quarter of full scale (right). Top: signal (gray) and quantized samples (blue). Bottom: quantization error. The step size is the same in both columns, so the quiet signal carries the same absolute error on a four-times smaller waveform.
@@ -647,7 +668,7 @@ Figure&nbsp;2.2: A 4-bit (16-level) converter applied to the same vowel-like wav
 <div id="fig-framing" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Top panel: 80 ms of a vowel waveform with three overlapping bell-shaped window outlines in different colors. Bottom panel: one 30-ms frame of the waveform tapered to zero at both ends.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-framing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="foundations-signal_files/figure-html/fig-framing-output-1.png" alt="Top panel: 80 ms of a vowel waveform with three overlapping bell-shaped window outlines in different colors. Bottom panel: one 30-ms frame of the waveform tapered to zero at both ends." width="760" height="451" class="figure-img">
+<img src="foundations-signal_files/figure-html/fig-framing-output-1.png" alt="Top panel: 80 ms of a vowel waveform with three overlapping bell-shaped window outlines in different colors. Bottom panel: one 30-ms frame of the waveform tapered to zero at both ends." width="761" height="452" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-framing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2.3: Short-time analysis of a synthetic vowel (F0 = 125 Hz). Top: three successive 30-ms frames with a 10-ms hop (67 % overlap), each drawn as its Hamming window. Bottom: the second frame after windowing, which is what the Fourier transform of that frame actually receives.
@@ -735,7 +756,7 @@ w[n] = 0.54 - 0.46 \cos\!\left(\frac{2\pi n}{N-1}\right), \qquad 0 \le n \le N-1
 <div id="fig-windows" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left: a flat rectangular window and a bell-shaped Hamming window over 30 ms. Right: two spectra centred on 0 Hz; the rectangular one has a narrow main lobe with high side lobes, the Hamming one a wider main lobe with much lower side lobes.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-windows-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="foundations-signal_files/figure-html/fig-windows-output-1.png" alt="Left: a flat rectangular window and a bell-shaped Hamming window over 30 ms. Right: two spectra centred on 0 Hz; the rectangular one has a narrow main lobe with high side lobes, the Hamming one a wider main lobe with much lower side lobes." width="760" height="319" class="figure-img">
+<img src="foundations-signal_files/figure-html/fig-windows-output-1.png" alt="Left: a flat rectangular window and a bell-shaped Hamming window over 30 ms. Right: two spectra centred on 0 Hz; the rectangular one has a narrow main lobe with high side lobes, the Hamming one a wider main lobe with much lower side lobes." width="762" height="320" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-windows-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2.4: Rectangular and Hamming windows of the same length (30 ms). Left: the windows in time. Right: their magnitude spectra in dB. The Hamming window has a main lobe about twice as wide but side lobes more than 40 dB down, against about 13 dB for the rectangular window.
@@ -779,7 +800,7 @@ Figure&nbsp;2.4: Rectangular and Hamming windows of the same length (30 ms). Lef
 <div id="fig-nb-wb" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two spectrograms from 0 to 4 kHz over 0.35 seconds. The left one shows rising parallel harmonic lines. The right one shows broad dark formant bands crossed by fine vertical striations that get denser over time.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-nb-wb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="foundations-signal_files/figure-html/fig-nb-wb-output-1.png" alt="Two spectrograms from 0 to 4 kHz over 0.35 seconds. The left one shows rising parallel harmonic lines. The right one shows broad dark formant bands crossed by fine vertical striations that get denser over time." width="760" height="330" class="figure-img">
+<img src="foundations-signal_files/figure-html/fig-nb-wb-output-1.png" alt="Two spectrograms from 0 to 4 kHz over 0.35 seconds. The left one shows rising parallel harmonic lines. The right one shows broad dark formant bands crossed by fine vertical striations that get denser over time." width="761" height="331" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nb-wb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2.5: The same synthetic vowel, with F0 rising from 110 to 200 Hz over 0.35 s, analysed with a long and a short Hamming window. Left, narrowband (40 ms): horizontal lines are the harmonics, and they separate more clearly as F0 rises. Right, wideband (4 ms): harmonics merge into formant bands, and the vertical striations are individual glottal cycles.
@@ -850,7 +871,7 @@ Figure&nbsp;2.5: The same synthetic vowel, with F0 rising from 110 to 200 Hz ove
 <div id="fig-domains" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three stacked panels. The waveform repeats every 8 ms. The spectrum shows evenly spaced harmonic peaks shaped by formant humps. The cepstrum shows a single tall peak at 8 ms quefrency.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-domains-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="foundations-signal_files/figure-html/fig-domains-output-1.png" alt="Three stacked panels. The waveform repeats every 8 ms. The spectrum shows evenly spaced harmonic peaks shaped by formant humps. The cepstrum shows a single tall peak at 8 ms quefrency." width="760" height="649" class="figure-img">
+<img src="foundations-signal_files/figure-html/fig-domains-output-1.png" alt="Three stacked panels. The waveform repeats every 8 ms. The spectrum shows evenly spaced harmonic peaks shaped by formant humps. The cepstrum shows a single tall peak at 8 ms quefrency." width="762" height="650" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-domains-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2.6: One 40-ms frame of a synthetic vowel (F0 = 125 Hz, period 8 ms) in the three domains. Top: waveform, with the 8-ms period marked. Middle: log-magnitude spectrum, with harmonics every 125 Hz. Bottom: cepstrum, with its dominant peak at a quefrency of 8 ms.

@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="The Type 1 to 4 classification of voice signals, and which acoustic measures can be trusted for which type of signal.">
 
 <title>3&nbsp; Signal Typing – Acoustic Measures of Voice Quality</title>
 <style>
@@ -103,7 +104,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-754549099a51d42a15145afb21a7626a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5a0a951148b865de1c69abed5a98c5a4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -137,6 +138,29 @@ div.csl-indent {
 <link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
+<meta property="og:title" content="3&nbsp; Signal Typing – Acoustic Measures of Voice Quality">
+<meta property="og:description" content="Open reference on acoustic measures of voice quality: how each is computed, which reference values exist, and the software, task and language behind each value.">
+<meta property="og:image" content="https://voicemeasures.org/social-card.png">
+<meta property="og:site_name" content="Acoustic Measures of Voice Quality">
+<meta property="og:image:alt" content="Acoustic Measures of Voice Quality: A Living Reference">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="3&nbsp; Signal Typing – Acoustic Measures of Voice Quality">
+<meta name="twitter:description" content="Open reference on acoustic measures of voice quality: how each is computed, which reference values exist, and the software, task and language behind each value.">
+<meta name="twitter:image" content="https://voicemeasures.org/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://voicemeasures.org/foundations-signal-typing.html">
+<meta name="citation_title" content="Signal Typing">
+<meta name="citation_fulltext_html_url" content="https://voicemeasures.org/foundations-signal-typing.html">
+<meta name="citation_language" content="en">
+<meta name="citation_reference" content="citation_title=External validation of the Acoustic Voice Quality Index version 03.01 with extended representativity; citation_author=Ben Barsties; citation_author=Youri Maryn; citation_publication_date=2016; citation_cover_date=2016; citation_year=2016; citation_issue=7; citation_doi=10.1177/0003489416636131; citation_volume=125; citation_firstpage=571; citation_lastpage=583; citation_journal_title=Annals of Otology, Rhinology &amp; Laryngology;">
+<meta name="citation_reference" content="citation_title=Validation of the Acoustic Voice Quality Index version 03.01 and the Acoustic Breathiness Index in the Spanish language; citation_author=Jonathan Delgado Hernández; citation_author=Nieves M. León Gómez; citation_author=Alejandra Jiménez; citation_author=Laura M. Izquierdo; citation_author=Ben Barsties v. Latoszek; citation_publication_date=2018; citation_cover_date=2018; citation_year=2018; citation_issue=5; citation_doi=10.1177/0003489418761096; citation_volume=127; citation_firstpage=317; citation_lastpage=326; citation_journal_title=Annals of Otology, Rhinology &amp; Laryngology;">
+<meta name="citation_reference" content="citation_title=Cepstral peak prominence values for clinical voice evaluation; citation_author=Olivia Murton; citation_author=Robert Hillman; citation_author=Daryush Mehta; citation_publication_date=2020; citation_cover_date=2020; citation_year=2020; citation_issue=3; citation_doi=10.1044/2020_AJSLP-20-00001; citation_volume=29; citation_firstpage=1596; citation_lastpage=1607; citation_journal_title=American Journal of Speech-Language Pathology;">
+<meta name="citation_reference" content="citation_title=A meta-analysis: Acoustic measurement of roughness and breathiness; citation_author=Ben Barsties v. Latoszek; citation_author=Youri Maryn; citation_author=Ellen Gerrits; citation_author=Marc De Bodt; citation_publication_date=2018; citation_cover_date=2018; citation_year=2018; citation_issue=2; citation_doi=10.1044/2017_JSLHR-S-16-0188; citation_volume=61; citation_firstpage=298; citation_lastpage=323; citation_journal_title=Journal of Speech, Language, and Hearing Research;">
+<meta name="citation_reference" content="citation_title=Clinical measurement of speech and voice; citation_author=Ronald J. Baken; citation_author=Robert F. Orlikoff; citation_publication_date=2000; citation_cover_date=2000; citation_year=2000; citation_isbn=1-56593-869-0;">
+<meta name="citation_reference" content="citation_title=Measuring voice, speech, and swallowing in the clinic and laboratory; citation_author=Christy L. Ludlow; citation_author=Raymond D. Kent; citation_author=Lincoln C. Gray; citation_publication_date=2018; citation_cover_date=2018; citation_year=2018; citation_isbn=978-1-59756-464-9;">
+<meta name="citation_reference" content="citation_title=Workshop on Acoustic Voice Analysis: Summary statement; citation_author=Ingo R. Titze; citation_publication_date=1995; citation_cover_date=1995; citation_year=1995; citation_technical_report_institution=National Center for Voice; Speech;">
+<meta name="citation_reference" content="citation_title=Updating signal typing in voice: Addition of type 4 signals; citation_author=Alicia Sprecher; citation_author=Aleksandra Olszewski; citation_author=Jack J. Jiang; citation_author=Yu Zhang; citation_publication_date=2010; citation_cover_date=2010; citation_year=2010; citation_issue=6; citation_doi=10.1121/1.3397477; citation_volume=127; citation_firstpage=3710; citation_lastpage=3716; citation_journal_title=The Journal of the Acoustical Society of America;">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -467,7 +491,7 @@ Note
 <div id="fig-types" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four rows, one per signal type. Each row has a short waveform on the left and a spectrogram on the right. Type 1 shows a regular waveform and parallel harmonic lines. Type 2 shows alternating big and small cycles and, after about 0.19 seconds, extra lines between the harmonics. Type 3 shows irregular cycles and a smeared spectrogram. Type 4 shows a noise-like waveform and a diffuse spectrogram.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="foundations-signal-typing_files/figure-html/fig-types-output-1.png" alt="Four rows, one per signal type. Each row has a short waveform on the left and a spectrogram on the right. Type 1 shows a regular waveform and parallel harmonic lines. Type 2 shows alternating big and small cycles and, after about 0.19 seconds, extra lines between the harmonics. Type 3 shows irregular cycles and a smeared spectrogram. Type 4 shows a noise-like waveform and a diffuse spectrogram." width="782" height="825" class="figure-img">
+<img src="foundations-signal-typing_files/figure-html/fig-types-output-1.png" alt="Four rows, one per signal type. Each row has a short waveform on the left and a spectrogram on the right. Type 1 shows a regular waveform and parallel harmonic lines. Type 2 shows alternating big and small cycles and, after about 0.19 seconds, extra lines between the harmonics. Type 3 shows irregular cycles and a smeared spectrogram. Type 4 shows a noise-like waveform and a diffuse spectrogram." width="782" height="826" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3.1: Synthetic examples of the four signal types. Left: 60 ms of waveform. Right: narrowband spectrogram (50-ms Hamming window, 0–1.5 kHz) of the whole 0.6-s segment. Type 1: small random period and amplitude variation; harmonics are clean lines. Type 2: a bifurcation at 0.19 s (shaded) from period-1 to period-2 behaviour; new lines appear midway between the harmonics, at odd multiples of F0/2. Type 3: cycle lengths and amplitudes driven by a deterministic chaotic map; no stable harmonic lines. Type 4: weak irregular pulses buried in noise; energy is spread across frequency.
@@ -504,7 +528,7 @@ Figure&nbsp;3.1: Synthetic examples of the four signal types. Left: 60 ms of wav
 <div id="fig-tracker" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four small panels of F0 against time. Type 1 is a flat line at 125 Hz. Type 2 is flat at 125 Hz, then steps up to about 137 Hz. Type 3 scatters between about 95 and 150 Hz. Type 4 jumps between widely different values up to 400 Hz.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tracker-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="foundations-signal-typing_files/figure-html/fig-tracker-output-1.png" alt="Four small panels of F0 against time. Type 1 is a flat line at 125 Hz. Type 2 is flat at 125 Hz, then steps up to about 137 Hz. Type 3 scatters between about 95 and 150 Hz. Type 4 jumps between widely different values up to 400 Hz." width="782" height="275" class="figure-img">
+<img src="foundations-signal-typing_files/figure-html/fig-tracker-output-1.png" alt="Four small panels of F0 against time. Type 1 is a flat line at 125 Hz. Type 2 is flat at 125 Hz, then steps up to about 137 Hz. Type 3 scatters between about 95 and 150 Hz. Type 4 jumps between widely different values up to 400 Hz." width="783" height="276" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tracker-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3.2: F0 returned every 10 ms by a naive autocorrelation tracker (40-ms frames, search range 60–400 Hz, no voicing decision) for the four synthetic signals of <a href="#fig-types" class="quarto-xref">Figure&nbsp;<span>3.1</span></a>. The dashed line is the 125-Hz rate of the pulse generator. Every frame gets a number. Type 1: the numbers describe the signal. Type 2: after the bifurcation the tracker settles on about 137 Hz, the rate of the shorter cycle of each pair; it describes neither the alternating pattern nor the 62.5-Hz pair rate. Types 3 and 4: the numbers are produced by the algorithm, not by any period in the signal.

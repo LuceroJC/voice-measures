@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Cepstral peak prominence (CPP, CPPS): definition, computation, and published cutoffs and normative limits for Praat and ADSV, by speech task, each with its settings.">
 
 <title>11&nbsp; Cepstral Peak Prominence (CPP and CPPS) – Acoustic Measures of Voice Quality</title>
 <style>
@@ -103,7 +104,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-754549099a51d42a15145afb21a7626a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5a0a951148b865de1c69abed5a98c5a4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -134,6 +135,30 @@ div.csl-indent {
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;b81dffd01ef647da838f61336a77571c&quot;}"></script><!-- End Cloudflare Web Analytics -->
 
 
+<meta property="og:title" content="11&nbsp; Cepstral Peak Prominence (CPP and CPPS) – Acoustic Measures of Voice Quality">
+<meta property="og:description" content="Open reference on acoustic measures of voice quality: how each is computed, which reference values exist, and the software, task and language behind each value.">
+<meta property="og:image" content="https://voicemeasures.org/social-card.png">
+<meta property="og:site_name" content="Acoustic Measures of Voice Quality">
+<meta property="og:image:alt" content="Acoustic Measures of Voice Quality: A Living Reference">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="11&nbsp; Cepstral Peak Prominence (CPP and CPPS) – Acoustic Measures of Voice Quality">
+<meta name="twitter:description" content="Open reference on acoustic measures of voice quality: how each is computed, which reference values exist, and the software, task and language behind each value.">
+<meta name="twitter:image" content="https://voicemeasures.org/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://voicemeasures.org/cpps.html">
+<meta name="citation_title" content="Cepstral Peak Prominence (CPP and CPPS)">
+<meta name="citation_fulltext_html_url" content="https://voicemeasures.org/cpps.html">
+<meta name="citation_language" content="en">
+<meta name="citation_reference" content="citation_title=Spectral, cepstral, and multivariate exploration of tracheoesophageal voice quality in continuous speech and sustained vowels; citation_author=Youri Maryn; citation_author=Catherine Dick; citation_author=Caroline Vandenbruaene; citation_author=Tom Vauterin; citation_author=Tinne Jacobs; citation_publication_date=2009; citation_cover_date=2009; citation_year=2009; citation_issue=12; citation_doi=10.1002/lary.20620; citation_volume=119; citation_firstpage=2384; citation_lastpage=2394; citation_journal_title=The Laryngoscope;">
+<meta name="citation_reference" content="citation_title=Cepstral peak prominence values for clinical voice evaluation; citation_author=Olivia Murton; citation_author=Robert Hillman; citation_author=Daryush Mehta; citation_publication_date=2020; citation_cover_date=2020; citation_year=2020; citation_issue=3; citation_doi=10.1044/2020_AJSLP-20-00001; citation_volume=29; citation_firstpage=1596; citation_lastpage=1607; citation_journal_title=American Journal of Speech-Language Pathology;">
+<meta name="citation_reference" content="citation_title=A meta-analysis: Acoustic measurement of roughness and breathiness; citation_author=Ben Barsties v. Latoszek; citation_author=Youri Maryn; citation_author=Ellen Gerrits; citation_author=Marc De Bodt; citation_publication_date=2018; citation_cover_date=2018; citation_year=2018; citation_issue=2; citation_doi=10.1044/2017_JSLHR-S-16-0188; citation_volume=61; citation_firstpage=298; citation_lastpage=323; citation_journal_title=Journal of Speech, Language, and Hearing Research;">
+<meta name="citation_reference" content="citation_title=Predicting voice disorder status from smoothed measures of cepstral peak prominence using Praat and Analysis of Dysphonia in Speech and Voice (ADSV); citation_author=Cara Sauder; citation_author=Michelle Bretl; citation_author=Tanya Eadie; citation_publication_date=2017; citation_cover_date=2017; citation_year=2017; citation_issue=5; citation_doi=10.1016/j.jvoice.2017.01.006; citation_volume=31; citation_firstpage=557; citation_lastpage=566; citation_journal_title=Journal of Voice;">
+<meta name="citation_reference" content="citation_title=Normative values of cepstral peak prominence measures in typical speakers by sex, speech stimuli, and software type across the life span; citation_author=Daniel P. Buckley; citation_author=Defne Abur; citation_author=Cara E. Stepp; citation_publication_date=2023; citation_cover_date=2023; citation_year=2023; citation_issue=4; citation_doi=10.1044/2023_AJSLP-22-00264; citation_volume=32; citation_firstpage=1565; citation_lastpage=1577; citation_journal_title=American Journal of Speech-Language Pathology;">
+<meta name="citation_reference" content="citation_title=Objective dysphonia measures in the program Praat: Smoothed cepstral peak prominence and acoustic voice quality index; citation_author=Youri Maryn; citation_author=David Weenink; citation_publication_date=2015; citation_cover_date=2015; citation_year=2015; citation_issue=1; citation_doi=10.1016/j.jvoice.2014.06.015; citation_volume=29; citation_firstpage=35; citation_lastpage=43; citation_journal_title=Journal of Voice;">
+<meta name="citation_reference" content="citation_title=Algorithm verification and concurrent validity of a web-based platform for multiparametric acoustic voice quality indices; citation_author=Jorge C. Lucero; citation_publication_date=2026; citation_cover_date=2026; citation_year=2026; citation_doi=10.1016/j.jvoice.2026.04.009; citation_journal_title=Journal of Voice;">
+<meta name="citation_reference" content="citation_title=Estimating pressed and breathy phonation from cepstral and spectral measures; citation_author=Laura E. Toles; citation_author=Olivia Murton; citation_publication_date=2025; citation_cover_date=2025; citation_year=2025; citation_doi=10.1016/j.jvoice.2025.02.017; citation_journal_title=Journal of Voice;">
+<meta name="citation_reference" content="citation_title=Vocal fold vibratory kinematics and acoustic correlates in pressed and breathy phonation; citation_author=Laura E. Toles; citation_author=Avery Moore; citation_author=Melanie A. Turner Tice; citation_author=Caroline Crocker Hurt; citation_author=Rita R. Patel; citation_author=Ted Mau; citation_publication_date=2026; citation_cover_date=2026; citation_year=2026; citation_doi=10.1044/2026_JSLHR-25-00797; citation_volume=69; citation_firstpage=2417; citation_lastpage=2436; citation_journal_title=Journal of Speech, Language, and Hearing Research;">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -357,6 +382,25 @@ div.csl-indent {
 </header>
 
 
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>At a glance
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>What it measures.</strong> How strongly the harmonic pattern of the voice stands out from the background, in decibels. Lower values go with more severe dysphonia <span class="citation" data-cites="murton2020cpp">(<a href="#ref-murton2020cpp" role="doc-biblioref">Murton et al. 2020</a>)</span>.</li>
+<li><strong>Cutoffs exist, and each belongs to one pipeline.</strong> Praat 6.0.40 CPPS with the Watts et al.&nbsp;settings: 14.45 dB on sustained /a/ and 9.33 dB on the first 12 s of the Rainbow Passage. ADSV 3.4.2 CPP with default settings: 11.46 dB and 6.11 dB on the same tasks. All four are <code>pipeline-compatible</code>, from English speakers <span class="citation" data-cites="murton2020cpp">(<a href="#ref-murton2020cpp" role="doc-biblioref">Murton et al. 2020</a>)</span>.</li>
+<li><strong>More rows.</strong> Other tasks, a labelled candidate cutoff, and normative lower limits by sex are in <a href="#tbl-cpp-cutoffs" class="quarto-xref">Table&nbsp;<span>11.2</span></a> and <a href="#tbl-cpp-norms" class="quarto-xref">Table&nbsp;<span>11.4</span></a>.</li>
+<li><strong>Declared absence.</strong> No published cutoff for sustained /i/ in the sources reviewed.</li>
+<li><strong>Do not compare across pipelines.</strong> ADSV and Praat values correlate highly on the same samples, but their absolute values cannot be compared directly <span class="citation" data-cites="sauder2017cpps">(<a href="#ref-sauder2017cpps" role="doc-biblioref">Sauder et al. 2017</a>)</span>.</li>
+</ul>
+</div>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -478,7 +522,7 @@ Note
 <div id="fig-cpp-measure" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three panels left to right. The first is a vowel waveform with one period marked as 8 milliseconds. The second is a spectrum with evenly spaced harmonic peaks falling away with frequency. The third is a mostly flat cepstrum with one tall narrow peak at 8 milliseconds, a dashed regression line through the baseline, and a green bar marking the height of the peak above that line, labelled CPP.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cpp-measure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="cpps_files/figure-html/fig-cpp-measure-output-1.png" alt="Three panels left to right. The first is a vowel waveform with one period marked as 8 milliseconds. The second is a spectrum with evenly spaced harmonic peaks falling away with frequency. The third is a mostly flat cepstrum with one tall narrow peak at 8 milliseconds, a dashed regression line through the baseline, and a green bar marking the height of the peak above that line, labelled CPP." width="826" height="308" class="figure-img">
+<img src="cpps_files/figure-html/fig-cpp-measure-output-1.png" alt="Three panels left to right. The first is a vowel waveform with one period marked as 8 milliseconds. The second is a spectrum with evenly spaced harmonic peaks falling away with frequency. The third is a mostly flat cepstrum with one tall narrow peak at 8 milliseconds, a dashed regression line through the baseline, and a green bar marking the height of the peak above that line, labelled CPP." width="826" height="309" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cpp-measure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;11.1: What the measurement is, on one 40-ms frame of a synthetic vowel (F0 = 125 Hz). <strong>1</strong> the waveform, repeating every 8 ms. <strong>2</strong> its log spectrum, a comb of harmonics spaced by F0. <strong>3</strong> the cepstrum of that spectrum, in which the whole comb collapses into a single peak at a quefrency of 8.0 ms — the voice period, and the reciprocal of 125 Hz. CPP is the vertical distance from that peak to the regression line fitted through the cepstrum, marked in green. The near-zero quefrency region, which carries the spectral envelope rather than the harmonic spacing, is outside the plotted range. The vertical scale in panel 3 is cepstral magnitude in log units; programs report CPP in decibels. The three domains are treated generally in <a href="./foundations-signal.html">Signal Fundamentals</a>. Signal is synthetic and illustrative.

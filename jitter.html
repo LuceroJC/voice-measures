@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Jitter (frequency perturbation): what it measures, how its indices are computed, and why this reference publishes no jitter cutoff for Praat-based measurements.">
 
 <title>7&nbsp; Jitter (Frequency Perturbation) – Acoustic Measures of Voice Quality</title>
 <style>
@@ -103,7 +104,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-754549099a51d42a15145afb21a7626a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5a0a951148b865de1c69abed5a98c5a4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -134,6 +135,27 @@ div.csl-indent {
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;b81dffd01ef647da838f61336a77571c&quot;}"></script><!-- End Cloudflare Web Analytics -->
 
 
+<meta property="og:title" content="7&nbsp; Jitter (Frequency Perturbation) – Acoustic Measures of Voice Quality">
+<meta property="og:description" content="Open reference on acoustic measures of voice quality: how each is computed, which reference values exist, and the software, task and language behind each value.">
+<meta property="og:image" content="https://voicemeasures.org/social-card.png">
+<meta property="og:site_name" content="Acoustic Measures of Voice Quality">
+<meta property="og:image:alt" content="Acoustic Measures of Voice Quality: A Living Reference">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="7&nbsp; Jitter (Frequency Perturbation) – Acoustic Measures of Voice Quality">
+<meta name="twitter:description" content="Open reference on acoustic measures of voice quality: how each is computed, which reference values exist, and the software, task and language behind each value.">
+<meta name="twitter:image" content="https://voicemeasures.org/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://voicemeasures.org/jitter.html">
+<meta name="citation_title" content="Jitter (Frequency Perturbation)">
+<meta name="citation_fulltext_html_url" content="https://voicemeasures.org/jitter.html">
+<meta name="citation_language" content="en">
+<meta name="citation_reference" content="citation_title=Comparison of fundamental frequency and perturbation measurements among three analysis systems; citation_author=Michael P. Karnell; citation_author=Kelly Dailey Hall; citation_author=Karen L. Landahl; citation_publication_date=1995; citation_cover_date=1995; citation_year=1995; citation_issue=4; citation_doi=10.1016/S0892-1997(05)80200-0; citation_volume=9; citation_firstpage=383; citation_lastpage=393; citation_journal_title=Journal of Voice;">
+<meta name="citation_reference" content="citation_title=Comparison of voice analysis systems for perturbation measurement; citation_author=Steven Bielamowicz; citation_author=Jody Kreiman; citation_author=Bruce R. Gerratt; citation_author=Marc S. Dauer; citation_author=Gerald S. Berke; citation_publication_date=1996; citation_cover_date=1996; citation_year=1996; citation_issue=1; citation_doi=10.1044/jshr.3901.126; citation_volume=39; citation_firstpage=126; citation_lastpage=134; citation_journal_title=Journal of Speech and Hearing Research;">
+<meta name="citation_reference" content="citation_title=Clinical measurement of speech and voice; citation_author=Ronald J. Baken; citation_author=Robert F. Orlikoff; citation_publication_date=2000; citation_cover_date=2000; citation_year=2000; citation_isbn=1-56593-869-0;">
+<meta name="citation_reference" content="citation_title=Workshop on Acoustic Voice Analysis: Summary statement; citation_author=Ingo R. Titze; citation_publication_date=1995; citation_cover_date=1995; citation_year=1995; citation_technical_report_institution=National Center for Voice; Speech;">
+<meta name="citation_reference" content="citation_title=Harmonics-to-Noise Ratio: An index of vocal aging; citation_author=Carole T. Ferrand; citation_publication_date=2002; citation_cover_date=2002; citation_year=2002; citation_issue=4; citation_doi=10.1016/S0892-1997(02)00123-6; citation_volume=16; citation_firstpage=480; citation_lastpage=487; citation_journal_title=Journal of Voice;">
+<meta name="citation_reference" content="citation_title=Voz: O livro do especialista; citation_author=Mara Behlau;">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -356,6 +378,27 @@ div.csl-indent {
 </header>
 
 
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>At a glance
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>What it measures.</strong> Whether each vocal cycle lasts as long as the one before it.</li>
+<li><strong>No cutoff is published here.</strong> No source reviewed states a Praat version and settings for a jitter reference value, so the absence is declared:
+<ol class="example" type="1">
+<li></li>
+</ol></li>
+<li><strong>Context only.</strong> Values from other pipelines are in <a href="#tbl-jitter-context" class="quarto-xref">Table&nbsp;<span>7.2</span></a>. None can serve as a cutoff for a Praat measurement.</li>
+<li><strong>Before reporting a value.</strong> Numerical jitter is reliable only on Type 1 signals <span class="citation" data-cites="titze1995workshop behlauespecialista">(<a href="#ref-titze1995workshop" role="doc-biblioref">Titze 1995</a>; <a href="#ref-behlauespecialista" role="doc-biblioref">Behlau, n.d.</a>)</span>. See <a href="./foundations-signal-typing.html">Signal Typing</a> and <a href="#confounds-and-cautions">Confounds and cautions</a>.</li>
+</ul>
+</div>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -450,7 +493,7 @@ Note
 <div id="fig-jitter" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three columns of paired panels. The top row shows about four cycles of each waveform with cycle boundaries marked and durations labelled; the cycle widths are visibly uneven in the middle and right columns. Below them, the period-by-cycle plots differ sharply: nearly flat on the left, scattered in the middle, and a smooth slow wave on the right.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-jitter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="jitter_files/figure-html/fig-jitter-output-1.png" alt="Three columns of paired panels. The top row shows about four cycles of each waveform with cycle boundaries marked and durations labelled; the cycle widths are visibly uneven in the middle and right columns. Below them, the period-by-cycle plots differ sharply: nearly flat on the left, scattered in the middle, and a smooth slow wave on the right." width="804" height="462" class="figure-img">
+<img src="jitter_files/figure-html/fig-jitter-output-1.png" alt="Three columns of paired panels. The top row shows about four cycles of each waveform with cycle boundaries marked and durations labelled; the cycle widths are visibly uneven in the middle and right columns. Below them, the period-by-cycle plots differ sharply: nearly flat on the left, scattered in the middle, and a smooth slow wave on the right." width="805" height="463" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-jitter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7.1: Three synthetic vowels with the same mean period of 8 ms (F0 = 125 Hz). <strong>The period variation is exaggerated far beyond the realistic range so that it is visible at all:</strong> every published value in <a href="#tbl-jitter-context" class="quarto-xref">Table&nbsp;<span>7.2</span></a> is below 1 %, whereas the middle voice here measures 7.9 %. At realistic magnitudes the three waveforms would be indistinguishable by eye, which is the point Baken and Orlikoff make when they note that casual inspection suggests excellent uniformity while measurement reveals meaningful variability. Top: about four cycles of the waveform, with the boundaries marked and each cycle duration in milliseconds. Bottom: the length of every period in the whole 34-cycle segment, with the mean dotted. The middle voice varies from cycle to cycle; the right-hand one carries a slow 4.5-Hz tremor with little cycle-to-cycle variation. Their period spreads are comparable — standard deviations of 0.57 and 0.49 ms — but the indices are not. Jitter reads 7.9 % against 1.4 %. RAP, whose three-point averaging removes slow drift, all but erases the tremor: 0.13 %, essentially what it reads for the steady voice (0.14 %), against 4.6 % for the middle one. A single index does not describe the pattern. Signals are synthetic and illustrative.
@@ -622,7 +665,7 @@ Table&nbsp;7.2: Jitter values from other pipelines, for context only. Textbook r
 <p><strong>Vibrato is not jitter.</strong> Vibrato is a periodic variation of F0 of up to about 3 per cent, or about 1.4 semitones, at about 4 to 7 cycles per second, usually accompanied by comparable amplitude variation <span class="citation" data-cites="baken2000clinical">(<a href="#ref-baken2000clinical" role="doc-biblioref">Baken and Orlikoff 2000</a>)</span>.</p>
 <p><strong>Minimum sample: 30 cycles grades severity, it does not quantify it.</strong> For normal voices with only minimal roughness, as few as 30 consecutive cycles may be adequate, and a clinically disordered voice can be graded as to severity with only that many. More precise quantification of dysfunction requires larger samples. Karnell is cited for both figures: for a high-quality recording, up to 190 cycles are necessary to reach an estimate with a minimal value, taken to be optimally valid, while 110 consecutive samples are likely to produce an estimate of jitter within 5 per cent of a minimal value, which may be good enough for routine clinical use <span class="citation" data-cites="baken2000clinical">(<a href="#ref-baken2000clinical" role="doc-biblioref">Baken and Orlikoff 2000</a>)</span>. More cycles also reduce the variability introduced by analysing from different starting points, which carry different amounts of residual onset transition <span class="citation" data-cites="baken2000clinical">(<a href="#ref-baken2000clinical" role="doc-biblioref">Baken and Orlikoff 2000</a>)</span>. On these figures the two sources substantially agree: the Behlau chapter recommends at least 1 second and at least 100 cycles in its F0 guidance <span class="citation" data-cites="behlauespecialista">(<a href="#ref-behlauespecialista" role="doc-biblioref">Behlau, n.d.</a>)</span>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -631,7 +674,7 @@ Table&nbsp;7.2: Jitter values from other pipelines, for context only. Textbook r
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Before v0.3.0 this section presented 30 consecutive cycles as an adequate sample, and listed the comparison with the Behlau figure as a point of disagreement. The cited page says 30 cycles can grade severity but that quantification needs 110 to 190, which substantially agrees with Behlau rather than conflicting with it. See the <a href="./release-notes.html">release notes</a>.</p>
 </div>
@@ -651,7 +694,7 @@ Table&nbsp;7.2: Jitter values from other pipelines, for context only. Textbook r
 <blockquote class="blockquote">
 <p><strong><a href="https://phonalab.com">Open PhonaLab →</a></strong></p>
 <p><em>PhonaLab is developed by the author of this reference; see <a href="./intro.html#competing-interests">Competing interests</a>.</em></p>
-<p>PhonaLab reports jitter with its algorithm, settings and task stated alongside the value. It deliberately shows <strong>no normal band and no severity band</strong> for jitter, because no published reference value is compatible with its pipeline — the reasoning is in <a href="#tbl-jitter-cutoffs" class="quarto-xref">Table&nbsp;<span>7.1</span></a> above.</p>
+<p>PhonaLab reports jitter with its algorithm, settings and task stated alongside the value. It deliberately shows <strong>no normal band and no severity band</strong> for jitter, because no published reference value is compatible with its pipeline — the reasoning is in 1 above.</p>
 </blockquote>
 
 

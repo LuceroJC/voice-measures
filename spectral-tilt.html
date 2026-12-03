@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="H1–H2, the amplitude difference between the first two harmonics: computation, its relation to breathy and pressed phonation, and why no reference value is published.">
 
 <title>12&nbsp; Spectral Tilt – Acoustic Measures of Voice Quality</title>
 <style>
@@ -103,7 +104,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-754549099a51d42a15145afb21a7626a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5a0a951148b865de1c69abed5a98c5a4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -163,6 +164,29 @@ window.Quarto = {
 };
 </script>
 
+<meta property="og:title" content="12&nbsp; Spectral Tilt – Acoustic Measures of Voice Quality">
+<meta property="og:description" content="Open reference on acoustic measures of voice quality: how each is computed, which reference values exist, and the software, task and language behind each value.">
+<meta property="og:image" content="https://voicemeasures.org/social-card.png">
+<meta property="og:site_name" content="Acoustic Measures of Voice Quality">
+<meta property="og:image:alt" content="Acoustic Measures of Voice Quality: A Living Reference">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="12&nbsp; Spectral Tilt – Acoustic Measures of Voice Quality">
+<meta name="twitter:description" content="Open reference on acoustic measures of voice quality: how each is computed, which reference values exist, and the software, task and language behind each value.">
+<meta name="twitter:image" content="https://voicemeasures.org/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://voicemeasures.org/spectral-tilt.html">
+<meta name="citation_title" content="Spectral Tilt">
+<meta name="citation_fulltext_html_url" content="https://voicemeasures.org/spectral-tilt.html">
+<meta name="citation_language" content="en">
+<meta name="citation_reference" content="citation_title=Validation of the Acoustic Voice Quality Index version 03.01 and the Acoustic Breathiness Index in the Spanish language; citation_author=Jonathan Delgado Hernández; citation_author=Nieves M. León Gómez; citation_author=Alejandra Jiménez; citation_author=Laura M. Izquierdo; citation_author=Ben Barsties v. Latoszek; citation_publication_date=2018; citation_cover_date=2018; citation_year=2018; citation_issue=5; citation_doi=10.1177/0003489418761096; citation_volume=127; citation_firstpage=317; citation_lastpage=326; citation_journal_title=Annals of Otology, Rhinology &amp; Laryngology;">
+<meta name="citation_reference" content="citation_title=A meta-analysis: Acoustic measurement of roughness and breathiness; citation_author=Ben Barsties v. Latoszek; citation_author=Youri Maryn; citation_author=Ellen Gerrits; citation_author=Marc De Bodt; citation_publication_date=2018; citation_cover_date=2018; citation_year=2018; citation_issue=2; citation_doi=10.1044/2017_JSLHR-S-16-0188; citation_volume=61; citation_firstpage=298; citation_lastpage=323; citation_journal_title=Journal of Speech, Language, and Hearing Research;">
+<meta name="citation_reference" content="citation_title=The Acoustic Breathiness Index (ABI): A multivariate acoustic model for breathiness; citation_author=Ben Barsties v. Latoszek; citation_author=Youri Maryn; citation_author=Ellen Gerrits; citation_author=Marc De Bodt; citation_publication_date=2017; citation_cover_date=2017; citation_year=2017; citation_issue=4; citation_doi=10.1016/j.jvoice.2016.11.017; citation_volume=31; citation_firstpage=511.e11; citation_lastpage=511.e27; citation_journal_title=Journal of Voice;">
+<meta name="citation_reference" content="citation_title=Foundations of voice studies: An interdisciplinary approach to voice production and perception; citation_author=Jody Kreiman; citation_author=Diana Van Lancker Sidtis; citation_publication_date=2011; citation_cover_date=2011; citation_year=2011; citation_isbn=978-1-4051-9527-7;">
+<meta name="citation_reference" content="citation_title=Estimating pressed and breathy phonation from cepstral and spectral measures; citation_author=Laura E. Toles; citation_author=Olivia Murton; citation_publication_date=2025; citation_cover_date=2025; citation_year=2025; citation_doi=10.1016/j.jvoice.2025.02.017; citation_journal_title=Journal of Voice;">
+<meta name="citation_reference" content="citation_title=Vocal fold vibratory kinematics and acoustic correlates in pressed and breathy phonation; citation_author=Laura E. Toles; citation_author=Avery Moore; citation_author=Melanie A. Turner Tice; citation_author=Caroline Crocker Hurt; citation_author=Rita R. Patel; citation_author=Ted Mau; citation_publication_date=2026; citation_cover_date=2026; citation_year=2026; citation_doi=10.1044/2026_JSLHR-25-00797; citation_volume=69; citation_firstpage=2417; citation_lastpage=2436; citation_journal_title=Journal of Speech, Language, and Hearing Research;">
+<meta name="citation_reference" content="citation_title=Optimal acoustic parameter subsets for dimension-specific voice quality prediction; citation_author=Jorge C. Lucero; citation_publication_date=2026; citation_cover_date=2026; citation_year=2026; citation_doi=10.1016/j.jvoice.2026.07.051; citation_journal_title=Journal of Voice;">
+<meta name="citation_reference" content="citation_title=“Breathiness measures” in acoustic voice analysis; citation_author=Matthias Fröhlich; citation_author=Dirk Michaelis; citation_author=Jan Lessing; citation_author=Hans Werner Strube; citation_author=Eberhard Kruse; citation_editor=T. Braunschweig; citation_editor=J. Hanson; citation_editor=P. Schelhorn-Neise; citation_editor=H. Witte; citation_publication_date=2000; citation_cover_date=2000; citation_year=2000; citation_isbn=3-00-005636-X; citation_firstpage=63; citation_lastpage=71; citation_conference_title=Advances in quantitative laryngoscopy, voice and speech research: Proceedings of the 4th international workshop;">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -391,6 +415,24 @@ window.Quarto = {
 </header>
 
 
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>At a glance
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>What it measures.</strong> This version covers H1–H2, the difference in amplitude between the first and second harmonics, in decibels.</li>
+<li><strong>No reference value is published here.</strong> The sources reviewed give no normative range and no diagnostic cutoff for H1–H2: <a href="#tbl-h1h2-reference" class="quarto-xref">Table&nbsp;<span>12.2</span></a>.</li>
+<li><strong>What it tracks.</strong> In healthy speakers simulating phonation types on a sentence, H1–H2 was higher in breathy and lower in pressed phonation <span class="citation" data-cites="toles2025pressed">(<a href="#ref-toles2025pressed" role="doc-biblioref">Toles and Murton 2025</a>)</span>.</li>
+<li><strong>Before reading a value.</strong> It depends on the implementation, the speech task and the speaker’s sex. See <a href="#sec-h1h2-cautions">Confounds and cautions</a>.</li>
+</ul>
+</div>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -619,7 +661,7 @@ Table&nbsp;12.2: H1–H2 reference values: declared absence.
 <div id="fig-h1h2-phonation" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two panels, women on the left and men on the right. Each shows four tasks on the horizontal axis (sentence, /ɑ/, /i/, /u/) and mean H1–H2 in decibels on the vertical axis, with three markers per task for breathy, typical and pressed phonation and vertical bars for one standard deviation. In the women's panel breathy is highest and pressed lowest on every task. In the men's panel breathy is highest, while typical and pressed nearly coincide on the three vowels.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-h1h2-phonation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="spectral-tilt_files/figure-html/fig-h1h2-phonation-output-1.png" alt="Two panels, women on the left and men on the right. Each shows four tasks on the horizontal axis (sentence, /ɑ/, /i/, /u/) and mean H1–H2 in decibels on the vertical axis, with three markers per task for breathy, typical and pressed phonation and vertical bars for one standard deviation. In the women's panel breathy is highest and pressed lowest on every task. In the men's panel breathy is highest, while typical and pressed nearly coincide on the three vowels." width="804" height="391" class="figure-img">
+<img src="spectral-tilt_files/figure-html/fig-h1h2-phonation-output-1.png" alt="Two panels, women on the left and men on the right. Each shows four tasks on the horizontal axis (sentence, /ɑ/, /i/, /u/) and mean H1–H2 in decibels on the vertical axis, with three markers per task for breathy, typical and pressed phonation and vertical bars for one standard deviation. In the women's panel breathy is highest and pressed lowest on every task. In the men's panel breathy is highest, while typical and pressed nearly coincide on the three vowels." width="804" height="392" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-h1h2-phonation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;12.1: Mean H1–H2 (± 1 SD) by task and phonation type, in 36 women and 14 men (by sex assigned at birth) simulating typical, breathy and pressed phonation. Data from Table 2 of <span class="citation" data-cites="toles2025pressed">Toles and Murton (<a href="#ref-toles2025pressed" role="doc-biblioref">2025</a>)</span>. In women the means are ordered on every task, breathy highest and pressed lowest, although breathy and typical phonation differed significantly only on /ɑ/. In men, pressed and typical phonation overlap on every sustained vowel and separate only on the sentence. Note also the scale of the sex difference in typical phonation on /i/ and /u/. These are descriptive means from simulated phonation in healthy speakers, computed with a script whose method is not stated: unclassified (pipeline not stated), and not reference values.
