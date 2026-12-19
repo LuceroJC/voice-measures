@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5a0a951148b865de1c69abed5a98c5a4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-3d353db7a266eb3463ec2bdf24f3c0de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -262,8 +262,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./csid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Cepstral/Spectral Index of Dysphonia (CSID)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./composite-caveats.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Composite-Index Caveats</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Composite-Index Caveats</span></span></a>
   </div>
 </li>
       </ul>
@@ -292,14 +298,18 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#v0.4.0-2026-11-12" id="toc-v0.4.0-2026-11-12" class="nav-link active" data-scroll-target="#v0.4.0-2026-11-12">v0.4.0 — 2026-11-12</a>
+  <li><a href="#v0.5.0-unreleased" id="toc-v0.5.0-unreleased" class="nav-link active" data-scroll-target="#v0.5.0-unreleased">v0.5.0 — unreleased</a>
   <ul class="collapse">
   <li><a href="#added" id="toc-added" class="nav-link" data-scroll-target="#added">Added</a></li>
+  </ul></li>
+  <li><a href="#v0.4.0-2026-11-12" id="toc-v0.4.0-2026-11-12" class="nav-link" data-scroll-target="#v0.4.0-2026-11-12">v0.4.0 — 2026-11-12</a>
+  <ul class="collapse">
+  <li><a href="#added-1" id="toc-added-1" class="nav-link" data-scroll-target="#added-1">Added</a></li>
   <li><a href="#changed" id="toc-changed" class="nav-link" data-scroll-target="#changed">Changed</a></li>
   </ul></li>
   <li><a href="#v0.3.0-2026-10-08" id="toc-v0.3.0-2026-10-08" class="nav-link" data-scroll-target="#v0.3.0-2026-10-08">v0.3.0 — 2026-10-08</a>
   <ul class="collapse">
-  <li><a href="#added-1" id="toc-added-1" class="nav-link" data-scroll-target="#added-1">Added</a></li>
+  <li><a href="#added-2" id="toc-added-2" class="nav-link" data-scroll-target="#added-2">Added</a></li>
   <li><a href="#corrections-to-v0.2.0" id="toc-corrections-to-v0.2.0" class="nav-link" data-scroll-target="#corrections-to-v0.2.0">Corrections to v0.2.0</a></li>
   <li><a href="#fixed" id="toc-fixed" class="nav-link" data-scroll-target="#fixed">Fixed</a></li>
   <li><a href="#corrections-to-the-gne-chapter-before-its-first-release" id="toc-corrections-to-the-gne-chapter-before-its-first-release" class="nav-link" data-scroll-target="#corrections-to-the-gne-chapter-before-its-first-release">Corrections to the GNE chapter, before its first release</a></li>
@@ -308,7 +318,7 @@ ul.task-list li input[type="checkbox"] {
   </ul></li>
   <li><a href="#v0.2.0-2026-10-06" id="toc-v0.2.0-2026-10-06" class="nav-link" data-scroll-target="#v0.2.0-2026-10-06">v0.2.0 — 2026-10-06</a>
   <ul class="collapse">
-  <li><a href="#added-2" id="toc-added-2" class="nav-link" data-scroll-target="#added-2">Added</a></li>
+  <li><a href="#added-3" id="toc-added-3" class="nav-link" data-scroll-target="#added-3">Added</a></li>
   <li><a href="#corrections-to-v0.1.1" id="toc-corrections-to-v0.1.1" class="nav-link" data-scroll-target="#corrections-to-v0.1.1">Corrections to v0.1.1</a></li>
   <li><a href="#provenance-corrections-no-value-changed" id="toc-provenance-corrections-no-value-changed" class="nav-link" data-scroll-target="#provenance-corrections-no-value-changed">Provenance corrections — no value changed</a></li>
   <li><a href="#corrected-after-deposit" id="toc-corrected-after-deposit" class="nav-link" data-scroll-target="#corrected-after-deposit">Corrected after deposit</a></li>
@@ -349,11 +359,20 @@ ul.task-list li input[type="checkbox"] {
 
 <p>This reference is written to be revised, and each release is deposited on Zenodo with its own versioned DOI. When a value or a statement that appeared in an earlier release is corrected, the change is recorded here, so that a reader working from an earlier version can see exactly what moved and why. Corrections are not made silently.</p>
 <p>Entries are newest first. “v0.1.0 said” refers to the text as deposited in that release’s Zenodo record, not to the live site, which is revised continuously between releases.</p>
+<section id="v0.5.0-unreleased" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="v0.5.0-unreleased">v0.5.0 — unreleased</h2>
+<section id="added" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="added">Added</h3>
+<ul>
+<li><strong><a href="./csid.html">Cepstral/Spectral Index of Dysphonia (CSID)</a></strong>, in Part IV after the ABI. The three regression equations, one each for sustained /a/, a single sentence and the Rainbow Passage, with the study and sample each was fitted on; how the inputs are computed and why the equations hold only for those inputs; the published cutoffs, all shown as history with their pipelines, and declared absences in place of a reference value; and the inconsistencies found in the sources.</li>
+</ul>
+</section>
+</section>
 <section id="v0.4.0-2026-11-12" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="v0.4.0-2026-11-12">v0.4.0 — 2026-11-12</h2>
 <p><strong>Four chapters are added</strong> (Perceptual Anchors, F0 Measures, Spectral Tilt and Composite-Index Caveats), <strong>and three chapters gain their first reference values computed on PhonaLab’s own engine</strong>, from a <em>Journal of Voice</em> study of algorithm agreement and concurrent validity on the Perceptual Voice Qualities Database. Each is a candidate cutoff from an exploratory analysis, labelled as such in the table itself. None replaces a value published in an earlier release, and nothing in v0.3.0 is corrected here.</p>
-<section id="added" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="added">Added</h3>
+<section id="added-1" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="added-1">Added</h3>
 <ul>
 <li><strong><a href="./f0-measures.html">F0 Measures</a></strong>, opening Part II. Mean, median and modal F0, F0 standard deviation, the 90% and total ranges, minimum and maximum F0, and semitone conversion; a table of adult reference values, each stated with the summary, the task and the method it was measured with, and declared absences for sustained vowels under age 60 and for any diagnostic cutoff; and the cautions, chief among them that the F0 of a sustained vowel and the F0 of speech are different quantities. Children’s F0 and the maximum phonational frequency range follow in a later release.</li>
 <li><strong><a href="./composite-caveats.html">Composite-Index Caveats</a></strong>, closing Part IV. What applies to the AVQI and the ABI together: why the version of the equation is part of the measure; a table and a figure of what moves a threshold when one factor changes and the sample stays the same (speech material, reference standard, derivation criterion, Praat version); why pooled thresholds are not cutoffs; what “validated” has meant in these studies, including how many validations involve the index developers and which share one corpus; how the two indices relate; and what a report of a composite score should state.</li>
@@ -380,8 +399,8 @@ ul.task-list li input[type="checkbox"] {
 <section id="v0.3.0-2026-10-08" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="v0.3.0-2026-10-08">v0.3.0 — 2026-10-08</h2>
 <p><strong>Part III gains the Glottal-to-Noise Excitation Ratio</strong>, and the three chapters released in v0.2.0 are corrected in six places. None of the six is a wrong number. All six are a claim that says more than the page it cites, which is the failure mode a numeric check cannot see.</p>
-<section id="added-1" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="added-1">Added</h3>
+<section id="added-2" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="added-2">Added</h3>
 <ul>
 <li><strong><a href="./gne.html">Glottal-to-Noise Excitation Ratio</a></strong>, built on Michaelis, Gramss and Strube’s 1997 primary with the Göttingen follow-ups, the hoarseness-diagram paper, Godino-Llorente’s screening study and the two recent cutoff sources. The chapter publishes no normal band: every GNE reference value available was computed by software other than Praat, and the published norms are on GNEl, a negative inverted scale, so a scale section sits between the measure and the first table and no figure can be reached without passing it. It is the first chapter in this reference to be claim-audited before its first release rather than after; what that found is below.</li>
 <li><strong>A figure for the GNE scale</strong>, showing the transform and placing the same three normative values on both the GNE and the GNEl ruler, which is where the compression that causes the misreadings becomes visible.</li>
@@ -437,8 +456,8 @@ ul.task-list li input[type="checkbox"] {
 <section id="v0.2.0-2026-10-06" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="v0.2.0-2026-10-06">v0.2.0 — 2026-10-06</h2>
 <p>The first release to add chapters rather than correct them. <strong>Part II — Periodicity and Stability opens</strong>, with Jitter and Shimmer, and the Harmonic-to-Noise Ratio joins CPPS in Part III. One published value is corrected, and a round of provenance corrections changes where values come from without changing any of them.</p>
-<section id="added-2" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="added-2">Added</h3>
+<section id="added-3" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="added-3">Added</h3>
 <ul>
 <li><strong><a href="./jitter.html">Jitter</a></strong>, <strong><a href="./shimmer.html">Shimmer</a></strong> and <strong><a href="./hnr.html">Harmonic-to-Noise Ratio</a></strong>: three new chapters, built on Baken and Orlikoff with the existing English primaries, and keeping the Brazilian literature only where no English source covers the fact.</li>
 <li><strong>None of the three publishes a cutoff.</strong> No reference value in the sources reviewed is compatible with a Praat-based pipeline, so each declares the absence rather than borrowing a number, and each states that PhonaLab displays no normal band and no severity band for that measure. The HNR chapter says explicitly that it does not apply the widely repeated 7 dB floor, and shows why: the figure traces to a 95 per cent confidence limit of 7.4 dB in one study on one algorithm, and a normally speaking elderly group in another study averages 5.54 dB, below it.</li>
@@ -1042,7 +1061,7 @@ ul.task-list li input[type="checkbox"] {
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./composite-caveats.html" class="pagination-link" aria-label="Composite-Index Caveats">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Composite-Index Caveats</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Composite-Index Caveats</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
