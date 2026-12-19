@@ -14,6 +14,18 @@ Entries are newest first. "v0.1.0 said" refers to the text as deposited in
 that release's Zenodo record, not to the live site, which is revised
 continuously between releases.
 
+## v0.5.0 — unreleased {.unnumbered}
+
+### Added {.unnumbered}
+
+- **[Cepstral/Spectral Index of Dysphonia (CSID)](csid.qmd)**, in Part IV
+  after the ABI. The three regression equations, one each for sustained /a/, a
+  single sentence and the Rainbow Passage, with the study and sample each was
+  fitted on; how the inputs are computed and why the equations hold only for
+  those inputs; the published cutoffs, all shown as history with their
+  pipelines, and declared absences in place of a reference value; and the
+  inconsistencies found in the sources.
+
 ## v0.4.0 — 2026-11-12 {.unnumbered}
 
 **Four chapters are added** (Perceptual Anchors, F0 Measures, Spectral Tilt

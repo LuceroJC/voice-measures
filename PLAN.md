@@ -86,6 +86,7 @@ chapter but is neither listed nor rendered until it is written.
 |---|---|---|
 | `avqi.qmd` | Acoustic Voice Quality Index, versions 02.06 and 03.01 | Published |
 | `abi.qmd` | Acoustic Breathiness Index | Published |
+| `csid.qmd` | Cepstral/Spectral Index of Dysphonia: the three task-specific equations and their published cutoffs | Published |
 | `dsi.qmd` | Dysphonia Severity Index. The aerodynamic term is flagged as a scope exception | Planned |
 | `composite-caveats.qmd` | Cross-language validation, why thresholds drift, how the composites relate, and what external validation means | Published |
 

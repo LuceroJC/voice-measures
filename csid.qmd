@@ -1,0 +1,242 @@
+---
+title: "Cepstral/Spectral Index of Dysphonia (CSID)"
+description: "Cepstral/Spectral Index of Dysphonia (CSID): its three regression equations, one per speech task, where each was fitted, and the published cutoffs with their pipelines."
+---
+
+::: {.callout-tip title="At a glance" icon=false}
+- **What it estimates.** Overall dysphonia severity on a scale meant to match
+  a CAPE-V-like perceptual rating, from cepstral peak prominence, a
+  low-to-high spectral energy ratio and their variability
+  [@ludlow2018measuring; @lee2018csid].
+- **Three equations, not one.** One for sustained /a/, one for a single
+  sentence, and one for two sentences of the Rainbow Passage. The analysis
+  program picks the equation by task [@watts2017cpp]. A CSID value means
+  nothing without its task.
+- **The coefficients belong to their inputs.** They were fitted on the output
+  of one program, so a CPP or spectral ratio computed another way enters the
+  same equation on a different scale.
+- **No cutoff here meets the compatibility rule.** Published cutoffs exist,
+  and @tbl-csid-reported lists them with their pipelines, as history.
+  @tbl-csid-reference declares the absences.
+:::
+
+::: {.callout-note}
+**Living draft.** This chapter reflects the sources cited below and will be
+revised as further sources are incorporated. Found an error? Use the *Report an
+issue* link in the sidebar.
+:::
+
+## Definition
+
+**The question the CSID asks is how severe the voice sounds overall.** It
+answers with a number on the scale of a perceptual severity rating, predicted
+from a few spectral and cepstral measures that need no cycle-by-cycle analysis.
+
+The Cepstral/Spectral Index of Dysphonia is a multivariate acoustic estimate of
+dysphonia severity, based on an auditory-perceptual assessment scale similar to
+the CAPE-V [@ludlow2018measuring]. It consists of multiple-regression
+equations, with separate analysis of sustained phonation and of continuous
+speech [@barsties2021abi]. It is distributed in the Analysis of Dysphonia in
+Speech and Voice program (ADSV), sold by PENTAX Medical and formerly by
+KayPENTAX [@barsties2021abi; @awan2016csid].
+
+The estimate is in theory a number between 0 and 100, with 100 the most
+severe, but in practice it can fall below 0 or above 100 [@roy2024csid].
+
+The equations were not fitted in ADSV. Both development studies used a program
+written by the first author [@awan2009rainbow; @awan2010csid], and ADSV later
+incorporated the algorithms of the 2010 study [@awan2016csid]. Neither
+development study uses the name CSID; later papers do, among them the 2016
+cutoff study [@awan2016csid].
+
+## Computation
+
+### Inputs
+
+The two development studies compute their inputs the same way
+[@awan2009rainbow; @awan2010csid]:
+
+- signals at 25 kHz, divided into 1024-point frames with 75% overlap, each
+  with a Hamming window and a 1024-point DFT;
+- the cepstrum, as the DFT of the log power spectrum;
+- smoothing by averaging each cepstral frame with the three before and the
+  three after it, then averaging each cepstral coefficient with its five
+  neighbours on each side;
+- CPP, as the ratio of the cepstral peak to the amplitude a linear regression
+  predicts for it, with the peak searched between 3.3 and 16.7 ms of
+  quefrency (300 to 60 Hz);
+- removal of frames whose normalised CPP is below 0 dB, to exclude breath
+  sounds and unvoiced consonants;
+- the L/H spectral ratio, the energy below against above a 4000 Hz cut-off, in
+  decibels, from the unsmoothed frame;
+- the mean and the standard deviation of CPP and of the L/H ratio over all
+  frames [@awan2010csid].
+
+The 2009 study calls the spectral ratio the DFT ratio [@awan2009rainbow]. No
+study cited here states the upper edge of the high band; the 2016 study
+describes the ratio only as energy below against above 4 kHz [@awan2016csid].
+
+This CPP is not Praat's CPPS. It is a ratio to a regression-predicted peak on
+1024-point frames at 25 kHz, with low frames dropped. The settings of the
+[CPPS chapter](cpps.qmd) do not reproduce it, and its cutoffs do not carry
+over.
+
+### The three equations
+
+ADSV applies a different equation for each task. The protocol chosen in the
+program changes the CSID formula; it does not change how CPP is computed
+[@watts2017cpp].
+
+| Task | Equation | Fitted on |
+|---|---|---|
+| Sustained /a/ | 84.20 − (4.40 × CPP) + (10.62 × σCPP) − (1.05 × SR) + (7.61 × σSR) − (10.68 × G) | 8 normal and 24 dysphonic speakers of American English; *R* = 0.96 |
+| A single sentence | 148.68 − (5.91 × CPP) − (11.17 × σCPP) − (1.31 × SR) − (3.09 × σSR) | the same 32 speakers, four CAPE-V sentences each; *R* = 0.81 |
+| Rainbow Passage, second and third sentences | 154.59 − (10.39 × CPP) − (1.08 × SR) − (3.71 × σSR) | 104 women with primary muscle tension dysphonia, before and after treatment; *R* = .85 |
+
+: The three CSID equations. CPP and SR (the L/H spectral ratio) are means over the sample, σCPP and σSR their standard deviations, and G is 0 for male and 1 for female speakers. Vowel and sentence equations: @awan2010csid; Rainbow equation: @awan2009rainbow, reproduced in @awan2016csid. The vowel and Rainbow equations are those ADSV v3.4.2 applies to sustained [a:] and to the two middle Rainbow sentences [@lee2018csid]; the sentence equation is the one it applies to a single sentence [@roy2024csid]. {#tbl-csid-equations}
+
+Two features of the table matter in use.
+
+**The variability terms change sign with the task.** In the sentence equation,
+a larger σCPP or σSR lowers the estimate; in the vowel equation, it raises it.
+The developers found the standard-deviation coefficients negative for
+continuous speech and positive for sustained vowels, and read this as
+variability rising with severity in vowels and falling with severity in speech
+[@awan2010csid].
+
+**CPP dominates, and its coefficient is large.** CPP carried the strongest
+standardised coefficient in all three equations [@awan2009rainbow;
+@awan2010csid]. Read as rates, the coefficients say how far the estimate moves
+per decibel of mean CPP: 4.40 points in the vowel equation, 5.91 in the
+sentence equation and 10.39 in the Rainbow equation. An offset of a decibel or
+two between two ways of computing CPP therefore moves the estimate by many
+points, which is why the equations hold only for the inputs they were fitted
+on.
+
+The coefficients are fixed and published, so under the standard used in this
+reference the CSID is an algorithm-defined measure, like the [AVQI](avqi.qmd)
+and the [ABI](abi.qmd) (see
+[Pipeline Dependence and Reference Values](foundations-pipeline.qmd)).
+
+## What it captures
+
+In development, the Rainbow equation correlated with listener ratings of
+severity at *R* = .85 (*R*² = .73) [@awan2009rainbow]; the sentence equation
+at *R* = 0.81 and the vowel equation at *R* = 0.96 [@awan2010csid]. Mean
+estimates matched mean ratings closely. Across 208 Rainbow samples the
+predicted mean was 41.77 against a perceived 41.78 [@awan2009rainbow]; across
+the 128 sentence samples it was 32.17 against 32.16 [@awan2010csid].
+
+Agreement was best for the all-voiced sentence "We were away a year ago" and
+for the sustained vowel [@awan2010csid]. Near the ends of the scale the
+estimates were compressed: for the sentences they tended to overrate severity
+in near-normal voices and underrate it in the most severe [@awan2010csid].
+
+The CSID tracks what listeners hear more closely than other definitions of a
+voice disorder. In the 2016 study, the Rainbow index separated cases from
+controls with an area under the ROC curve of 0.85 when cases were defined by
+perceived dysphonia, 0.75 when defined by a Voice Handicap Index above 12, and
+0.73 when defined by laryngoscopy [@awan2016csid]. Age improved the
+classification against the perceptual and handicap standards; gender did not
+[@awan2016csid].
+
+Against the [AVQI](avqi.qmd), the CSID uses only spectral and cepstral
+measures, whereas the AVQI also includes time-based measures such as shimmer.
+It keeps separate equations for vowels and speech, where the AVQI concatenates
+the two into one estimate [@watts2017cpp].
+
+## Normative data
+
+A CSID cutoff belongs to one equation, one task, and the program and settings
+that computed its inputs. Each row below states that pipeline; see
+[Pipeline Dependence and Reference Values](foundations-pipeline.qmd) for the
+classes. No published CSID cutoff reviewed for this reference states its
+pipeline completely enough to be reused, so @tbl-csid-reference carries only
+declared absences.
+
+| Population | Task | Reference value | Class |
+|---|---|---|---|
+| Any | Rainbow Passage, ADSV Rainbow equation | No pipeline-compatible cutoff in the sources reviewed | — |
+| Any | A single sentence, ADSV sentence equation | No published cutoff in the sources reviewed | — |
+| Any | Sustained vowel alone | No published cutoff in the sources reviewed | — |
+| Any language other than American English | Any | No published reference in the sources reviewed | — |
+| Typical speakers | Any | No normative range in the sources reviewed | — |
+
+: Reference values for the CSID. {#tbl-csid-reference}
+
+The cutoffs that have been published are listed below for context. They are
+not used as cutoffs here, for the reason given in the Class column.
+
+| Study | Population and reference standard | Task | Pipeline | Cutoff | Sensitivity | Specificity | Class |
+|---|---|---|---|---|---|---|---|
+| Awan et al. 2016 | 332 adults; perceived dysphonia, 170 positive, 162 negative | Rainbow Passage, second and third sentences | ADSV Model 5109 v3.4.2, Rainbow equation; analysis settings not stated | 30.85 (Youden) | 67.65% | 91.98% | unclassified (settings not stated) |
+| Awan et al. 2016 | same | same | same | 24.27 (balanced) | 79.41% | 79.01% | unclassified (settings not stated) |
+| Awan et al. 2016 | same | same | same | 19.09 (screening) | 87.06% | 59.88% | unclassified (settings not stated) |
+| Awan et al. 2010 | 8 normal, 24 dysphonic; American English | All four CAPE-V sentences | Developers' program, name and version not stated; sentence equation | 22.67 | 72% | 80% | unclassified (no software version) |
+| Awan et al. 2010 | same | Sentence 3 and sustained /a/, combined | same program; sentence and vowel equations | 17.68 | 75% | 75% | unclassified (no software version) |
+
+: Published CSID cutoffs, shown as history. 2016 rows: @awan2016csid, Table 2; 2010 rows: @awan2010csid. The 2016 study reports an area under the ROC curve of 0.85 (95% CI 0.81–0.89) for the perceptual standard; the 2010 study 0.79 for all sentences and 0.80 for sentence 3 with the vowel. {#tbl-csid-reported}
+
+The 2016 study is the only source of cutoffs computed in ADSV, and they belong
+to the Rainbow equation on the second and third sentences of the passage
+[@awan2016csid]. It names the program and its version but not the analysis
+settings, so a reader cannot confirm a matching configuration. Its three
+cutoffs serve three purposes: a sensitive one for screening, a balanced one,
+and a conservative one from the Youden index [@awan2016csid]. The same study
+gives cutoffs against the other two reference standards: 19.46, 22.85 and 29.7
+against the Voice Handicap Index, and 19.01, 20.48 and 25.79 against
+laryngoscopy [@awan2016csid].
+
+The 2010 cutoffs come from 32 speakers, and the vocal status of the eight
+normal speakers was set by history and informal auditory screening, not by
+laryngeal examination; the authors say the sensitivity and specificity must be
+tempered by this [@awan2010csid].
+
+## Confounds and cautions
+
+**Equation, task and inputs go together.** Each equation was fitted on one
+task with one program's inputs (@tbl-csid-equations). A CSID computed with the
+Rainbow equation on another sentence, or with CPP from another program, is the
+equation evaluated outside the conditions it was fitted on. Its value is not on
+the scale of the published estimates, and no published cutoff applies to it.
+
+**The Rainbow equation was fitted on one group.** Its development sample was
+women with primary muscle tension dysphonia, recorded before and after one
+session of therapy, with no vocally normal speakers [@awan2009rainbow]. The
+authors call for testing with men, children and other disordered populations
+[@awan2009rainbow].
+
+**Sex enters only the vowel equation**, which subtracts 10.68 for female
+speakers [@awan2010csid]. The Rainbow equation has no sex term, and gender was
+not a significant covariate in the 2016 classification [@awan2016csid].
+
+**The scale is open at both ends.** Values below 0 and above 100 occur
+[@roy2024csid]. They are not errors, but they are outside the range of the
+ratings the equations were fitted to.
+
+**Recording chains differ between the studies.** The 2009 data were recorded
+with a dynamic microphone into a Computerized Speech Lab at 25 kHz
+[@awan2009rainbow], the 2010 data with a head-mounted condenser microphone at
+15 cm [@awan2010csid], and the 2016 data at 50 kHz [@awan2016csid].
+
+### Inconsistencies in the sources
+
+- **Which Rainbow sentences.** The 2009 study's methods analyse the second and
+  third sentences; the caption of its first figure says the first and second
+  [@awan2009rainbow]. The 2016 and 2018 studies use the second and third
+  [@awan2016csid; @lee2018csid].
+- **The laryngoscopic Youden cutoff.** The 2016 study gives 25.79 in its text
+  and 25.97 in the caption of its Figure 8 [@awan2016csid].
+- **A regression table.** In the 2010 study's Table III, the step adding the
+  L/H spectral ratio is printed with *R* = .920 and *R*² = .701, the same
+  *R*² as the first step at *R* = .837 [@awan2010csid]. One of the two printed
+  figures for that step is wrong; the final-model values are unaffected.
+
+## Validation
+
+The equations were developed against listener ratings of severity in two
+studies [@awan2009rainbow; @awan2010csid], and the Rainbow equation's
+screening performance was established against three reference standards in a
+sample of 332 adults [@awan2016csid]. In 112 patients recorded before and after
+treatment, the CSID was compared with two versions of the AVQI against listener
+ratings [@lee2018csid].

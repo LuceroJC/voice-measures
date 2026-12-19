@@ -24,6 +24,7 @@ project:
     - gne.qmd
     - spectral-tilt.qmd
     - composite-caveats.qmd
+    - csid.qmd
 
 book:
   title: "Acoustic Measures of Voice Quality"
@@ -80,6 +81,7 @@ book:
       chapters:
         - avqi.qmd
         - abi.qmd
+        - csid.qmd
         - composite-caveats.qmd
     # Planned chapters are kept in the repository as placeholder .qmd files
     # but are neither listed nor rendered until written. To publish one, add

@@ -109,7 +109,7 @@ with ABI accounting for 68.2% of the variance in mean breathiness ratings
 [@delgado2018avqi]; in the original Dutch study, *r~s~* = 0.840
 [@delgado2018avqi].
 
-Unlike the CSID and AVQI, which assess overall voice quality, the ABI is
+Unlike the [CSID](csid.qmd) and AVQI, which assess overall voice quality, the ABI is
 particularly suitable for evaluating breathy voices — for example benign
 vocal-fold lesions dominantly characterised by breathiness (nodules of medium
 or large size), paralysis or paresis of the recurrent laryngeal nerve, and
