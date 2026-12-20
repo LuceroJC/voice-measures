@@ -12,6 +12,7 @@ project:
     - foundations-signal.qmd
     - foundations-signal-typing.qmd
     - foundations-pipeline.qmd
+    - foundations-f0-detection.qmd
     - foundations-perceptual-anchors.qmd
     - cpps.qmd
     - avqi.qmd
@@ -65,6 +66,7 @@ book:
         - foundations-signal.qmd
         - foundations-signal-typing.qmd
         - foundations-pipeline.qmd
+        - foundations-f0-detection.qmd
         - foundations-perceptual-anchors.qmd
     - part: "Part II — Periodicity and Stability"
       chapters:
@@ -86,8 +88,7 @@ book:
     # Planned chapters are kept in the repository as placeholder .qmd files
     # but are neither listed nor rendered until written. To publish one, add
     # it here in its part AND to project.render above. Full plan:
-    #   Part I:   foundations-recording, foundations-f0-detection,
-    #             foundations-tasks
+    #   Part I:   foundations-recording, foundations-tasks
     #   Part II:  voice-breaks, perturbation-caveats
     #   Part III: nhr
     #   Part IV:  dsi

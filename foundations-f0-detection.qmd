@@ -1,12 +1,305 @@
 ---
 title: "Fundamental Frequency Detection"
+description: "How F0 is estimated from a voice recording, how Praat's autocorrelation tracker works and with which settings, and where pitch trackers fail."
+execute:
+  echo: true
+jupyter: python3
+format:
+  html:
+    code-fold: true
+    code-summary: "Show the code for this figure"
 ---
 
-::: {.callout-warning}
-**Placeholder.** This chapter is planned but not yet written. See the
-[book plan](https://github.com/LuceroJC/voice-measures/blob/main/PLAN.md)
-for its intended scope and target release. In the meantime, the
-[Introduction](intro.qmd) shows where this chapter sits in the reference.
+::: {.callout-tip title="At a glance" icon=false}
+- **Every F0 measure summarises a track.** The track is estimated by an
+  algorithm, and the algorithm, its settings and its errors are part of every
+  number computed from it.
+- **No F0 without periodicity.** A program will report an F0 for any signal,
+  but the value means something only for a nearly periodic, Type 1 signal
+  [@baken2000clinical]. See [Signal Typing](foundations-signal-typing.qmd).
+- **Praat's tracker** is the autocorrelation method of @boersma1993accurate;
+  its standard settings in Praat 6.1.38 are in @tbl-f0det-settings.
+- **The common failures** are octave errors, period doubling, voices outside
+  the floor and ceiling, and voicing decisions that leave out the irregular
+  parts of a disordered voice.
+- **Name the method, not only the program.** Praat now offers several pitch
+  methods with different standard values, and its own advice on which to use
+  has changed [@praatmanual2024choose].
 :::
 
-*This page will be replaced with a full chapter in a later release.*
+::: {.callout-note}
+**Living draft.** This chapter reflects the sources cited below and will be
+revised as further sources are incorporated. YIN, SWIPE′ and subharmonic-based
+trackers are not yet covered. The example signal is synthetic; its code is
+shown under the figure and is MIT licensed. Found an error? Use the *Report an
+issue* link in the sidebar.
+:::
+
+```{python}
+#| label: setup
+#| include: false
+import sys, os
+sys.path.insert(0, os.path.abspath("_code"))
+import numpy as np
+import matplotlib.pyplot as plt
+import vmsynth as vs
+
+plt.rcParams.update({
+    "figure.dpi": 110, "savefig.dpi": 200,
+    "font.size": 9.5, "axes.titlesize": 9.5,
+    "axes.labelsize": 9,
+})
+```
+
+## What F0 detection is
+
+**The question a pitch tracker answers is how long each period of the voice
+lasts.** It estimates the fundamental period, and so F0, from the recorded
+signal, usually as a sequence of estimates over time. Every F0 measure in
+[F0 Measures](f0-measures.qmd) is a summary of such a track, and so are the
+cycle-based measures built on it, such as [jitter](jitter.qmd) and
+[shimmer](shimmer.qmd).
+
+F0 exists only for a periodic or nearly periodic signal. An aperiodic signal
+has no repeating waveform and so no F0 [@baken2000clinical]. A computer
+analysis system may nevertheless report a putative "F0" for any signal, and the
+number need not mean anything [@baken2000clinical]. Measuring F0 presupposes a
+signal that is, within reasonable limits, Type 1, subtype A
+[@baken2000clinical].
+
+## Families of methods
+
+How a system measures F0 is likely to account for much of the variation in the
+values that different systems return [@baken2000clinical]. @tbl-f0det-families
+summarises the main families.
+
+| Family | Principle | Where it fails |
+|---|---|---|
+| Zero-crossing detection | Count crossings of zero, or of another threshold, in one direction | A speech wave crosses zero several times per cycle; a threshold other than zero can help, but a shifting baseline defeats it |
+| Peak picking | Mark the largest peak of each cycle | Cycles with two or more peaks of similar size |
+| Waveform matching | Adjust cycle boundaries to minimise the difference between neighbouring cycles | Can be very precise, but rapid frequency change seriously limits accuracy |
+| Autocorrelation | Correlate the signal with a delayed copy of itself; the lag of the highest correlation is the period | See the next section |
+| Spectrogram | Count glottal striations in a wide-band display, or divide the frequency of the *n*th harmonic by *n* in a narrow-band display | Striation counting gives only the average F0 over the interval |
+| Cepstrum | Inverse Fourier transform of the log power spectrum; the quefrency of the high peak is the period | Needs a long, windowed frame |
+| Inverse filtering | Remove the vocal tract and lip radiation and measure the spacing of the residual glottal pulses | Simple in concept, complex to implement |
+
+: Families of F0 detection methods [@baken2000clinical]. {#tbl-f0det-families}
+
+The first three are event-based: they find each cycle in the waveform. They
+are helped by low-pass filtering just above F0, by using a signal with weaker
+harmonic structure, such as the electroglottogram or a neck accelerometer, and
+by giving the program a prior estimate of the period [@baken2000clinical]. A
+sampled signal locates an event only to the nearest sample, which is not
+precise enough for a measure such as jitter; interpolation between samples
+improves the estimate [@baken2000clinical].
+
+The others analyse a stretch of signal at a time. In autocorrelation, noise
+lowers the peak more than it moves it. In Baken and Orlikoff's example the autocorrelation of a clean vowel
+peaks at a lag of 94 samples, 9.4 ms at 10,000 samples/s, with *r* = .925;
+with considerable random noise added, the peak falls to *r* = 0.322 but stays
+at the same lag [@baken2000clinical].
+
+## Praat's autocorrelation algorithm
+
+Praat's standard pitch analysis is the autocorrelation method of
+@boersma1993accurate [@praat6138]. The lag of the autocorrelation maximum is
+the best candidate for the period, and the height of that maximum gives the
+degree of periodicity, from which Praat's harmonics-to-noise ratio is computed
+[@boersma1993accurate] (see [HNR](hnr.qmd)).
+
+Two corrections set it apart from earlier autocorrelation trackers.
+
+1. **Dividing by the window's autocorrelation.** A window skews the
+   autocorrelation, pushing the peak lag too low and so the F0 estimate too
+   high: by 6% for three periods of a sine wave in a Hanning window. Dividing
+   the autocorrelation of the windowed signal by that of the window corrects
+   this [@boersma1993accurate].
+2. **Interpolation in the lag domain.** Parabolic interpolation brings the
+   period error below 0.1 sample but can leave the height of the peak too low;
+   Boersma interpolates with a windowed sin *x*/*x* function instead
+   [@boersma1993accurate].
+
+The window must hold at least three periods for pitch and six for HNR, and its
+length is set from the pitch floor: at 75 Hz, 40 ms for pitch and 80 ms for HNR
+[@boersma1993accurate].
+
+Each frame keeps several candidates, one of them always an "unvoiced"
+candidate. A path finder then chooses one candidate per frame for the whole
+signal, so as to minimise voiced/unvoiced transitions and large jumps in
+frequency [@boersma1993accurate]. On stationary signals it removes local
+octave errors even when they are 40% of the locally best candidates; on most
+changing signals it copes with 10% [@boersma1993accurate].
+
+```{python}
+#| label: fig-f0det-ac
+#| fig-cap: "What an autocorrelation tracker sees, on one frame of a synthetic vowel at F0 = 200 Hz. **1** the frame, 40 ms long, which is three periods of the standard 75-Hz floor, with its Hanning window (dashed). **2** the autocorrelation of the windowed frame divided by that of the window, the first of Boersma's two corrections. The peak at the period (5 ms, 200 Hz) and the peak at twice the period (10 ms, 100 Hz) are equally high, and both lie in the search range set by the 600-Hz ceiling and the 75-Hz floor (grey). The autocorrelation alone cannot choose between them; this is why Praat's tracker carries an octave cost. The peak at three periods (15 ms) lies below the floor and is never a candidate. Signal is synthetic and illustrative."
+#| fig-alt: "Two panels. Left, a vowel-like waveform 40 milliseconds long repeating every 5 milliseconds, with a bell-shaped dashed window over it. Right, an autocorrelation curve against lag from 0 to 16 milliseconds, with peaks of equal height near 1 at 5 and at 10 milliseconds, both inside a grey band from about 1.7 to 13.3 milliseconds, and a third equal peak at 15 milliseconds outside the band."
+fs, f0 = 16000, 200.0
+T0 = 1 / f0
+per = np.full(vs.n_cycles(f0, 0.12), T0)
+x = vs.synth_vowel(per, np.ones(len(per)), fs, noise_rel_db=-30, seed=3)
+floor, ceil = 75.0, 600.0
+L = int(round(3 / floor * fs))                 # three periods of the floor: 40 ms
+i0 = (len(x) - L) // 2
+w = np.hanning(L)
+seg = (x[i0:i0 + L] - x[i0:i0 + L].mean()) * w
+nfft = 2 ** int(np.ceil(np.log2(2 * L)))
+ra = np.fft.irfft(np.abs(np.fft.rfft(seg, nfft)) ** 2)[:L]
+rw = np.fft.irfft(np.abs(np.fft.rfft(w, nfft)) ** 2)[:L]
+r = (ra / ra[0]) / (rw / rw[0])                # Boersma's window correction
+lag = np.arange(L) / fs
+show = lag <= 0.0165
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.6, 2.9),
+                             gridspec_kw={"width_ratios": [1, 1.25]})
+t = np.arange(L) / fs * 1e3
+a1.plot(t, x[i0:i0 + L], color=vs.INK, lw=0.8)
+a1.plot(t, w * np.max(np.abs(x[i0:i0 + L])), color=vs.ORANGE, lw=1.0, ls="--")
+a1.set_xlabel("Time (ms)"); a1.set_yticks([]); a1.set_xlim(0, t[-1])
+a1.set_title("1 · One analysis frame", color=vs.INK)
+vs.style_axes(a1); a1.grid(False)
+
+lo, hi = 1 / ceil, 1 / floor
+a2.axvspan(lo * 1e3, hi * 1e3, color=vs.GRID, alpha=0.9, lw=0)
+a2.plot(lag[show] * 1e3, r[show], color=vs.INK, lw=0.9)
+labels = [("period, 5 ms\n(200 Hz)", vs.GREEN),
+          ("twice the period,\n10 ms (100 Hz)", vs.BLUE)]
+for k, (lab, col) in enumerate(labels, start=1):
+    j = int(round(k * T0 * fs)); j = j - 3 + int(np.argmax(r[j - 3:j + 4]))
+    a2.plot(lag[j] * 1e3, r[j], "o", ms=5, mfc="white", mec=col, mew=1.6, zorder=5)
+    a2.annotate(lab, xy=(lag[j] * 1e3, r[j]),
+                xytext=(lag[j] * 1e3 + (-0.5 if k == 1 else 0.5), 1.22),
+                fontsize=7.5, color=col, ha="right" if k == 1 else "left",
+                va="center", arrowprops=dict(arrowstyle="-", color=col, lw=0.8))
+a2.text(hi * 1e3 - 0.15, -0.88, "search range\n1/600 to 1/75 s", ha="right",
+        va="bottom", fontsize=7.5, color=vs.MUTED)
+a2.axhline(0, color=vs.MUTED, lw=0.6)
+a2.set_xlabel("Lag (ms)"); a2.set_ylabel("Normalised autocorrelation")
+a2.set_xlim(0, 16.5); a2.set_ylim(-1, 1.5); a2.set_yticks([-1, -0.5, 0, 0.5, 1])
+a2.set_title("2 · Autocorrelation, window-corrected", color=vs.INK)
+vs.style_axes(a2)
+fig.tight_layout()
+plt.show()
+```
+
+### Cycles against frames
+
+A mean F0 over measured cycles counts each cycle once, so it favours high
+frequencies: in 2 s at 100 Hz followed by 1 s at 200 Hz, there are as many
+200-Hz cycles as 100-Hz cycles. A mean of time-frame values avoids this bias,
+and which is the "real" mean depends on the question [@baken2000clinical].
+A frame-based tracker such as Praat's reports one value per time step
+[@praat6138], so a plain mean of its frames is a time average.
+
+## Settings in Praat 6.1.38
+
+Praat 6.1.38 is the version embedded in Parselmouth 0.4.7 [@praat6138], the
+version PhonaLab pins [@lucero2026phonalab]. In it, "Sound: To Pitch..." runs
+the autocorrelation algorithm with every setting other than the time step,
+floor and ceiling at its standard value, and Parselmouth's `Sound.to_pitch()`
+with no arguments calls it with a time step of 0, a floor of 75 Hz and a
+ceiling of 600 Hz [@praat6138].
+
+| Setting | Standard value | What it does |
+|---|---|---|
+| Time step | 0, meaning 0.75 / pitch floor (0.01 s at 75 Hz) | Frame interval; four values per window length |
+| Pitch floor | 75 Hz | No candidate below it; sets the window to three periods of the floor, 0.04 s |
+| Pitch ceiling | 600 Hz | Candidates above it are ignored |
+| Maximum number of candidates | 15 | Candidates kept per frame |
+| Very accurate | off | Off: Hanning window of 3 / floor; on: Gaussian window of 6 / floor |
+| Silence threshold | 0.03 | Frames with no amplitude above this fraction of the global maximum are probably silent |
+| Voicing threshold | 0.45 | Strength of the unvoiced candidate; raise it for more unvoiced decisions |
+| Octave cost | 0.01 per octave | Favours higher candidates, because every undertone of F0 is an equally strong candidate |
+| Octave-jump cost | 0.35 | Disfavours large pitch changes |
+| Voiced/unvoiced cost | 0.14 | Disfavours voiced/unvoiced transitions |
+
+: Standard settings of Praat 6.1.38's autocorrelation pitch analysis, from the manual and source code of that version [@praat6138]. {#tbl-f0det-settings}
+
+The current online manual gives the same standard values for the same
+algorithm, which was renamed "Sound: To Pitch (raw autocorrelation)..." in
+2023, when a filtered autocorrelation method was added [@praatmanual2024rawac].
+
+## Where trackers fail
+
+A track is only as good as its errors are visible. Checking it means looking
+for these failures before reporting any summary of it.
+
+**Octave errors.** In a perfectly periodic signal every undertone of F0 is an
+equally strong candidate, which is why the octave cost exists [@praat6138]
+(@fig-f0det-ac). The opposite error comes from the vocal tract: a strong first
+formant can produce a higher autocorrelation peak than the period. In
+Boersma's example the highest peak lay at the formant's lag of 3.57 ms rather
+than at the period of 7.14 ms [@boersma1993accurate]. Praat's current manual
+gives a clinical case: with the standard 600-Hz ceiling, F0 at 150 Hz and F1 at
+450 Hz, the pitch is sometimes analysed as 450 Hz, and the octave cost makes
+this worse [@praatmanual2024choose]. Noise can cause octave drops, such as
+200 Hz measured as 100 Hz [@praatmanual2024choose].
+
+**Acoustic F0 against perceived pitch.** A signal whose acoustic F0 is *F* can
+be heard at 2*F*. The octave cost sets where the algorithm decides between
+them, and its standard value corresponds to a 10% criterion
+[@boersma1993accurate].
+
+**Period doubling.** In a signal whose cycles alternate, each cycle or each
+pair can be taken as the period, giving F0 or F0/2 [@baken2000clinical]. Such a
+Type 2 signal has no single F0 that validly describes the segment
+[@baken2000clinical].
+
+**Floor and ceiling.** No candidate below the floor is considered, and none
+above the ceiling is kept [@praat6138]. A voice outside 75–600 Hz is outside
+what the standard settings can report.
+
+**Voicing decisions.** Raising the voicing threshold yields more unvoiced
+frames [@praat6138]; a frame is preferred as voiced when its periodic energy
+exceeds that fraction of the total [@praatmanual2024raw]. The threshold
+therefore decides which parts of a rough or breathy voice enter the track at
+all. For some pathological voices the current manual advises a voicing
+threshold well below the standard 0.45, so that irregular parts of the signal
+still yield pitch values [@praatmanual2024raw]. That changes the track and
+every summary of it: a track computed with a lowered threshold comes from a
+different pipeline (see
+[Pipeline Dependence and Reference Values](foundations-pipeline.qmd)).
+
+## Confounds and cautions
+
+**The 1993 paper is not Praat 6.1.38.** Its stated values differ from the
+6.1.38 standard values: 4 candidates by default against 15; a voicing threshold
+of 0.4 and a silence threshold of 0.05, given as examples, against 0.45 and
+0.03; and voiced/unvoiced and octave-jump costs that "could both be 0.2"
+against 0.14 and 0.35 [@boersma1993accurate; @praat6138]. The 6.1.38 manual
+also states that, unlike the article, it corrects the two path costs for the
+time step [@praat6138]. Cite the paper for the algorithm and the version for
+the settings.
+
+**The paper's accuracy figures are synthetic.** They are for sine waves and
+pulse trains with added noise or jitter, not for voices
+[@boersma1993accurate].
+
+**Praat's recommended method has changed.** Praat 6.1.38 also offers a
+cross-correlation command with a one-period window, and its manual names the
+autocorrelation method as the preferred one for speech [@praat6138]. Raw
+autocorrelation was Praat's preferred method for intonation from 1993 to 2023;
+since 2023 it has been filtered autocorrelation [@praatmanual2024choose]. For
+voice analysis, as in voice pathology, the current manual advises raw
+cross-correlation, reasoning that "we probably shouldn't filter away noise"
+[@praatmanual2024choose]. The page gives no evidence for that advice. Raw
+autocorrelation is now recommended only for measuring raw periodicity
+[@praatmanual2024choose].
+
+**The filtered method has other standard values.** Filtered autocorrelation
+uses a 50–800 Hz range, an octave cost of 0.055 per octave and a silence
+threshold of 0.09, against 75–600 Hz, 0.01 and 0.03 for raw autocorrelation
+[@praatmanual2024choose]. A value labelled "Praat pitch" therefore needs the
+method named, not only the version.
+
+## Compute it in PhonaLab
+
+> **[Open PhonaLab →](https://phonalab.com)**
+>
+> *PhonaLab is developed by the author of this reference; see
+> [Competing interests](intro.qmd#competing-interests).*
+>
+> PhonaLab's Pitch Visualizer computes the F0 track with Praat's raw
+> autocorrelation method at the standard settings of @tbl-f0det-settings, in
+> Praat 6.1.38 through Parselmouth 0.4.7, and shows the track over time, so the
+> failures described above can be seen before any summary is read.

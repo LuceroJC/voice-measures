@@ -35,8 +35,8 @@ issue* link in the sidebar.
 
 ::: {.callout-warning}
 **This first version covers the level and variability of F0 in adults.** How
-an F0 track is extracted, and where pitch trackers fail, belongs to the
-planned F0 Detection chapter in Part I. Children's F0 and the maximum
+an F0 track is extracted, and where pitch trackers fail, is in
+[Fundamental Frequency Detection](foundations-f0-detection.qmd), in Part I. Children's F0 and the maximum
 phonational frequency range will be added in a later release.
 :::
 

@@ -25,6 +25,13 @@ continuously between releases.
   those inputs; the published cutoffs, all shown as history with their
   pipelines, and declared absences in place of a reference value; and the
   inconsistencies found in the sources.
+- **[Fundamental Frequency Detection](foundations-f0-detection.qmd)**, in
+  Part I after Pipeline Dependence. The families of pitch-tracking methods and
+  where each fails; Praat's autocorrelation algorithm, with a figure of why an
+  autocorrelation tracker needs an octave cost; the standard settings of Praat
+  6.1.38, the version PhonaLab runs; the common tracking failures; and how
+  Praat's own recommended method has changed since 2023. Other trackers (YIN,
+  SWIPE′) follow in a later release.
 
 ## v0.4.0 — 2026-11-12 {.unnumbered}
 
