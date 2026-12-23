@@ -13,6 +13,7 @@ project:
     - foundations-signal-typing.qmd
     - foundations-pipeline.qmd
     - foundations-f0-detection.qmd
+    - foundations-formants.qmd
     - foundations-perceptual-anchors.qmd
     - cpps.qmd
     - avqi.qmd
@@ -67,6 +68,7 @@ book:
         - foundations-signal-typing.qmd
         - foundations-pipeline.qmd
         - foundations-f0-detection.qmd
+        - foundations-formants.qmd
         - foundations-perceptual-anchors.qmd
     - part: "Part II — Periodicity and Stability"
       chapters:

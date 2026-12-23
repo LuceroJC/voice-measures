@@ -1,0 +1,271 @@
+---
+title: "Formants and Formant Estimation"
+description: "What formants are, how LPC and Praat's Burg method estimate them, why accuracy falls with F0, how the ceiling changes the result, and American English reference values with their pipeline."
+execute:
+  echo: true
+jupyter: python3
+format:
+  html:
+    code-fold: true
+    code-summary: "Show the code for this figure"
+---
+
+::: {.callout-tip title="At a glance" icon=false}
+- **Formants are resonances of the vocal tract**, not a measure of voice
+  quality. They appear here because voice measures depend on them and because
+  formant displays are read alongside voice analyses.
+- **Every formant value is an estimate** of a resonance from a spectrum that
+  the voice samples only at its harmonics, so accuracy falls as F0 rises
+  [@kent2002acoustic] (@fig-formant-f0).
+- **The settings are part of the value.** Praat's standard ceiling of 5500 Hz
+  suits an average adult female tract; the best ceiling differs between
+  speakers and even between vowels of one speaker [@praat6138formant;
+  @escudero2009portuguese].
+- **Reference values** for American English vowels are in
+  @tbl-formant-reference, with the method that measured them. No reference
+  here applies to sustained vowels.
+:::
+
+::: {.callout-note}
+**Living draft.** This chapter reflects the sources cited below and will be
+revised as further sources are incorporated. The example signal is synthetic;
+its code is shown under the figure and is MIT licensed. Found an error? Use the
+*Report an issue* link in the sidebar.
+:::
+
+```{python}
+#| label: setup
+#| include: false
+import sys, os
+sys.path.insert(0, os.path.abspath("_code"))
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.signal import freqz
+import vmsynth as vs
+
+plt.rcParams.update({
+    "figure.dpi": 110, "savefig.dpi": 200,
+    "font.size": 9.5, "axes.titlesize": 9.5,
+    "axes.labelsize": 9,
+})
+```
+
+## What a formant is
+
+**The question a formant answers is where the vocal tract resonates.** A
+formant's frequency is set by the shape and length of the tract, not by the
+voice source. Under the standard used in this reference it is a physical
+quantity: a measured value can be compared with a reference measured on the
+same task by a documented method (see
+[Pipeline Dependence and Reference Values](foundations-pipeline.qmd)).
+
+In a voiced sound the source excites the tract only at the harmonics of F0.
+The spectrum therefore shows the tract's response sampled at multiples of F0,
+and its peaks lie at harmonics, not at the formants themselves
+[@kent2002acoustic]. Every formant value is an inference about an envelope
+from those samples (@fig-formant-f0).
+
+```{python}
+#| label: fig-formant-f0
+#| fig-cap: "One vowel-like vocal-tract response (dashed; formants at 700, 1220, 2600 and 3500 Hz) excited by a flat harmonic source at two fundamental frequencies. **1** At F0 = 100 Hz, harmonics every 100 Hz trace the response closely, and a harmonic lies within 50 Hz of every formant. **2** At F0 = 300 Hz, harmonics every 300 Hz sample it sparsely: F1 at 700 Hz falls between the harmonics at 600 and 900 Hz, and the strongest peak near F1 is the harmonic at 600 Hz. A formant estimator sees only these harmonics. Signal is synthetic and illustrative."
+#| fig-alt: "Two spectra side by side, each with a dashed resonance curve peaking near 0.7, 1.2, 2.6 and 3.5 kilohertz and dotted vertical lines at the first three peaks. Left, harmonics every 0.1 kilohertz whose tips follow the dashed curve closely. Right, harmonics every 0.3 kilohertz; none falls on the first peak at 0.7 kilohertz, and the tips trace the curve only coarsely."
+fs, nfft = 16000, 8192
+freq = np.fft.rfftfreq(nfft, 1 / fs)
+env = np.ones_like(freq)
+for f, bw in vs.VOWEL_A:                          # the vocal-tract response
+    r = np.exp(-np.pi * bw / fs); th = 2 * np.pi * f / fs
+    a = [1.0, -2 * r * np.cos(th), r * r]
+    env *= np.abs(freqz([sum(a)], a, worN=freq, fs=fs)[1])
+E = 20 * np.log10(env)
+k = freq <= 4000
+fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.0), sharey=True)
+for ax, f0, lab in zip(axes, (100.0, 300.0), ("1 · F0 = 100 Hz", "2 · F0 = 300 Hz")):
+    n = int(0.5 * fs); src = np.zeros(n); src[::int(round(fs / f0))] = 1.0
+    x = vs.formant_filter(src, fs)                # flat harmonic source
+    L = int(0.06 * fs); i0 = n // 2
+    S = 20 * np.log10(np.abs(np.fft.rfft(x[i0:i0 + L] * np.hanning(L), nfft)) + 1e-12)
+    S = S - S[k].max() + E[k].max()
+    ax.plot(freq[k] / 1e3, S[k], color=vs.INK, lw=0.7)
+    ax.plot(freq[k] / 1e3, E[k], color=vs.ORANGE, lw=1.4, ls="--")
+    for f, _ in vs.VOWEL_A[:3]:
+        ax.axvline(f / 1e3, color=vs.BLUE, lw=0.8, ls=":")
+    ax.set_xlim(0, 4); ax.set_ylim(E[k].max() - 55, E[k].max() + 6)
+    ax.set_xlabel("Frequency (kHz)"); ax.set_title(lab, color=vs.INK)
+    ax.set_yticks([])
+    vs.style_axes(ax)
+axes[0].set_ylabel("Level (dB, relative)")
+axes[1].text(0.98, 0.97, "dashed: vocal-tract response\ndotted: F1, F2, F3",
+             transform=axes[1].transAxes, ha="right", va="top", fontsize=7.5,
+             color=vs.MUTED)
+fig.tight_layout()
+plt.show()
+```
+
+## How formants are estimated
+
+### Linear prediction
+
+Linear prediction (LPC) treats each sample as a weighted sum of the samples
+before it. The weights define a digital filter whose frequency response
+represents the resonances of the tract [@kent2002acoustic]. The number of
+preceding samples used is usually on the order of 10 to 20 for speech
+[@kent2002acoustic]. Most LP analyses model resonances only, not
+anti-resonances, so an all-pole analysis is a poor choice for nasal and
+lateral sounds [@kent2002acoustic]. Formants are then located from the peaks
+of the filter's spectrum, either by solving for the roots of its polynomial or
+by picking peaks in a coarse spectrum [@vallabha2002formant].
+
+### Praat's Burg method
+
+Praat's "Sound: To Formant (burg)..." resamples the sound to twice the formant
+ceiling, applies pre-emphasis, windows each frame with a Gaussian-like window,
+and computes LPC coefficients with Burg's algorithm, with twice as many poles
+as the maximum number of formants. It then removes every formant below 50 Hz
+and above the ceiling minus 50 Hz, because such values tend to be artefacts of
+fitting the overall spectral slope [@praat6138formant].
+
+| Setting | Standard value | What it does |
+|---|---|---|
+| Time step | 0, meaning 25% of the window length | Interval between frame centres |
+| Maximum number of formants | 5 | Formants sought between 0 Hz and the ceiling |
+| Formant ceiling | 5500 Hz | Top of the search range |
+| Window length | 0.025 s | Effective duration; the actual Gaussian-like window is twice as long |
+| Pre-emphasis from | 50 Hz | The +3 dB point of a +6 dB/octave pre-emphasis |
+
+: Standard settings of "Sound: To Formant (burg)..." in Praat 6.1.38. Meanings from the manual of that version; standard values as shown in its settings window, since the manual text gives the window length and pre-emphasis only as examples [@praat6138formant]. The current online manual page is identical. {#tbl-formant-settings}
+
+### The ceiling
+
+The ceiling has to suit the speaker. Praat's manual gives 5500 Hz, the standard
+value, as the average ceiling for an adult female vocal tract, 5000 Hz for an
+average adult male and 8000 Hz for a young child, and calls these only
+examples [@praat6138formant]. Too high a ceiling can return too few formants
+at low frequencies: a single formant near 500 Hz for [u], where two are wanted
+at 300 and 600 Hz [@praat6138formant].
+
+@escudero2009portuguese chose a ceiling for each vowel of each speaker. They
+measured F1 and F2 at 201 ceilings, from 4500 to 6500 Hz for women and from
+4000 to 6000 Hz for men, and kept the ceiling that made 20 tokens of the vowel
+most consistent. The median optimal ceiling was 5450 Hz for women and 4595 Hz
+for men. The vowel mattered as much as the speaker's sex: the median was
+4600 Hz for /u/ and 5625 Hz for /i/. With fixed ceilings of 5000 and 5500 Hz,
+some tokens had their formants misnumbered, and the authors judged those
+ceilings too high for some back vowels and too low for /i/
+[@escudero2009portuguese].
+
+### The order
+
+@vallabha2002formant recommend matching the order of the LP filter to the
+utterance analysed, or at least to each speaker, and show that errors from an
+incorrect order are related to systematic differences between speakers and
+between phonetic classes.
+
+## Where estimation fails
+
+**Accuracy falls as F0 rises.** In a comparison reported by @kent2002acoustic,
+LP analysis and experienced readers of spectrograms measured F1 and F2 to
+within ±60 Hz when F0 was between 100 and 300 Hz; spectrographic measurement
+of F3 was less accurate, and both methods were much less accurate when F0
+exceeded 350 Hz. @vallabha2002formant show that the expected error due to F0
+alone is about 10% of F0, and that the filter order, root-solving, and the
+three-point parabolic interpolation used to refine a coarse spectrum can each
+skew an estimate by a further 10 to 80 Hz.
+
+**Women's and children's voices are the hard case.** Widely spaced harmonics
+reveal little of the envelope from which formants are estimated
+[@kent2002acoustic], which is what @fig-formant-f0 shows.
+
+**The error can exceed what listeners hear.** Measurement error may be as
+large as, or larger than, the smallest formant change listeners can detect in
+ideal listening conditions [@kent2002acoustic].
+
+**Root-solving** is especially error-prone for low formants and for formants
+close together [@vallabha2002formant].
+
+## Reference values
+
+@hillenbrand1995vowels recorded 45 men, 48 women and 46 children saying 12
+vowels in /hVd/ words read from lists. They measured formants at the vowel's
+steady state with 14-pole LPC every 8 ms over 16-ms windows at 16 kHz, with
+peak picking refined by parabolic interpolation, and then reanalysed with more
+poles where formants merged and corrected tracking errors by hand
+[@hillenbrand1995vowels]. Their data file gives the mean, standard deviation
+and number of tokens for every vowel, sex and formant [@hillenbrand1995data].
+
+| Speakers | Vowel (word) | F1 | F2 | F3 | Class |
+|---|---|---|---|---|---|
+| 45 men | /i/ (heed) | 343 (28) | 2323 (136) | 3001 (201) | pipeline-compatible |
+| 48 women | /i/ (heed) | 437 (41) | 2761 (147) | 3373 (237) | pipeline-compatible |
+| 45 men | /æ/ (had) | 591 (42) | 1930 (133) | 2595 (137) | pipeline-compatible |
+| 48 women | /æ/ (had) | 676 (69) | 2335 (159) | 2973 (200) | pipeline-compatible |
+| 45 men | /ɑ/ (hod) | 756 (62) | 1309 (111) | 2535 (149) | pipeline-compatible |
+| 48 women | /ɑ/ (hod) | 921 (97) | 1526 (125) | 2832 (177) | pipeline-compatible |
+| 45 men | /u/ (who'd) | 380 (33) | 992 (113) | 2355 (133) | pipeline-compatible |
+| 48 women | /u/ (who'd) | 460 (39) | 1106 (205) | 2735 (140) | pipeline-compatible |
+| Adults | Sustained vowels | No published reference in the sources reviewed | | | — |
+| Languages other than American English | Any | Not tabulated here; see the text | | | — |
+
+: Formant frequencies in Hz, mean (SD), for four corner vowels of American English. Task: /hVd/ words, steady state. Pipeline: hand-corrected LPC as described above. Values rounded to the hertz from the data file, which gives three decimals; they include every measurable token, and n is 43 to 48 per cell [@hillenbrand1995data]. {#tbl-formant-reference}
+
+The rows are `pipeline-compatible` because formant frequency is a physical
+quantity, the task is stated and the method is documented. They describe that
+task and that method. A formant measured in a sustained vowel, or by an
+automatic tracker with a fixed ceiling and no hand correction, is a different
+measurement.
+
+The paper's own table of averages is not this one. It averages only tokens
+that listeners identified with an error rate below 15%, 88.5% of the signals,
+and gives no standard deviations [@hillenbrand1995vowels]. The data file
+includes every measurable token. The means are close, but they are different
+statistics, and a value should say which it is.
+
+For Brazilian and European Portuguese, @escudero2009portuguese give formant
+values for seven vowels from 40 speakers, measured with Praat's Burg method
+and the optimised ceilings described above; their method differs from
+Hillenbrand's, so the two sets are not one reference.
+
+## Formants and perceived speaker sex
+
+Formants are one of the cues listeners use to judge a speaker's sex. A
+meta-analysis attributed 41.6% of the variance in perceived gender to speaking
+F0 and found acoustic and perceptual measures of resonance among the other
+cues associated with it [@leung2018gender]. In one experiment, vowel formants
+appeared important to the judgement, and male speakers were identified less
+accurately at speaking F0s of 165 Hz and above [@gelfer2013gender]. After
+five sessions of oral resonance therapy, ten transgender women raised F1, F2
+and F3, F3 significantly, and most were perceived as sounding more feminine
+[@carew2007resonance].
+
+## Formants inside voice measures
+
+The corrected harmonic amplitudes H1\*–H2\* and H1\*–A3\* compensate for the
+influence of the formant frequencies and bandwidths on the spectrum
+[@iseli2007corrections], so they inherit the formant estimates' errors. See
+[Spectral Tilt](spectral-tilt.qmd).
+
+## Confounds and cautions
+
+**One ceiling for every speaker** misnumbers formants for some speakers and
+some vowels [@escudero2009portuguese]. Praat's manual calls a ceiling suited to
+the speaker crucial [@praat6138formant].
+
+**Nasal and lateral sounds** have anti-resonances that an all-pole model does
+not represent [@kent2002acoustic].
+
+**Hand correction is part of the reference pipeline.** The values in
+@tbl-formant-reference were reanalysed and hand-edited where tracking failed
+[@hillenbrand1995vowels]; an unattended tracker is not the same measurement.
+
+## Compute it in PhonaLab
+
+> **[Open PhonaLab →](https://phonalab.com)**
+>
+> *PhonaLab is developed by the author of this reference; see
+> [Competing interests](intro.qmd#competing-interests).*
+>
+> PhonaLab's Pitch Visualizer estimates F1 to F3 with Praat's Burg method at
+> the standard settings of @tbl-formant-settings, with the 5500-Hz ceiling for
+> every voice, in Praat 6.1.38 through Parselmouth 0.4.7. Its vowel markers are
+> drawn from Hillenbrand's data file. Those were measured on /hVd/ words with
+> hand correction, so a sustained vowel tracked automatically is read against
+> them as orientation, not as a reference.

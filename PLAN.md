@@ -58,6 +58,7 @@ chapter but is neither listed nor rendered until it is written.
 | `foundations-recording.qmd` | Recording protocol: microphone type and placement, mouth-to-microphone distance, signal-to-noise floor, room noise, sample rate, bit depth | Planned |
 | `foundations-tasks.qmd` | Sustained vowel, connected speech, maximum phonation time, glissando. What each task supports and blocks | Planned |
 | `foundations-f0-detection.qmd` | Pitch extraction methods and where each fails; what Praat and PhonaLab do | Published in part: autocorrelation and Praat; YIN, SWIPE′ to come |
+| `foundations-formants.qmd` | Formants and their estimation: LPC and Praat's Burg method, the ceiling and order, accuracy against F0, American English reference values with their pipeline | Published |
 | `foundations-perceptual-anchors.qmd` | GRBAS and CAPE-V as reference standards: rating protocols, rater reliability, and why a cutoff validated against one is not validated against the other | Next |
 
 ### Part II — Periodicity and stability
@@ -122,7 +123,7 @@ PhonaLab's engine). See `release-notes.qmd`.
 
 Remaining, in intended order:
 
-1. The rest of Part I: recording, tasks, formants, and other F0 trackers (YIN, SWIPE′).
+1. The rest of Part I: recording, tasks, and other F0 trackers (YIN, SWIPE′).
 2. The rest of Part II: F0 measures for children and the maximum phonational
    frequency range, voice breaks, perturbation caveats.
 3. The rest of Part III: NHR, and spectral tilt beyond H1–H2.

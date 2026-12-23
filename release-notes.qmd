@@ -32,6 +32,13 @@ continuously between releases.
   6.1.38, the version PhonaLab runs; the common tracking failures; and how
   Praat's own recommended method has changed since 2023. Other trackers (YIN,
   SWIPE′) follow in a later release.
+- **[Formants and Formant Estimation](foundations-formants.qmd)**, in Part I
+  after F0 Detection. What formants are and why they appear in a voice
+  reference; linear prediction and Praat's Burg method with its 6.1.38
+  standard settings; the formant ceiling, with evidence that the best ceiling
+  differs between speakers and between vowels; how accuracy falls with F0,
+  with a figure; American English reference values with their method; and
+  formants in the perception of speaker sex.
 
 ## v0.4.0 — 2026-11-12 {.unnumbered}
 
