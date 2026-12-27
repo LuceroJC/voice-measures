@@ -264,8 +264,9 @@ not represent [@kent2002acoustic].
 > [Competing interests](intro.qmd#competing-interests).*
 >
 > PhonaLab's Pitch Visualizer estimates F1 to F3 with Praat's Burg method at
-> the standard settings of @tbl-formant-settings, with the 5500-Hz ceiling for
-> every voice, in Praat 6.1.38 through Parselmouth 0.4.7. Its vowel markers are
-> drawn from Hillenbrand's data file. Those were measured on /hVd/ words with
-> hand correction, so a sustained vowel tracked automatically is read against
-> them as orientation, not as a reference.
+> the standard settings of @tbl-formant-settings, in Praat 6.1.38 through
+> Parselmouth 0.4.7. It uses the 5500-Hz ceiling for every voice, so values for
+> longer vocal tracts may be less reliable. It shows each formant beside the
+> male and female means ± 1 SD from Hillenbrand's data file, with no verdict.
+> Those values come from /hVd/ words with hand-corrected tracks, so for a
+> sustained vowel tracked automatically they are indicative.
